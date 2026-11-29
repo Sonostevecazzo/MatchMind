@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-11-28T15:55:55Z",
+  "last_updated": "2026-11-29T15:58:26Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -46,18 +46,8 @@
           "role": "Difesa"
         },
         {
-          "player": "Enem",
-          "detail": "Lavoro a parte negli ultimi giorni per l'attaccante a causa di un problema al tendine d'Achille. Out contro Udinese, Parma, Milan e Monza, forfait anche per venerdì a Venezia. Da valutare rientro tra i convocati in vista della sfida di campionato nella 14a giornata.",
-          "role": "Attacco"
-        },
-        {
-          "player": "El Azzouzi O.",
-          "detail": "il centrocampista ai box per una lesione all'adduttore della coscia sinistra, recuperabile da inizio dicembre.",
-          "role": "Centrocampo"
-        },
-        {
-          "player": "Miranda J.",
-          "detail": "il terzino KO a Parma il 7 novembre per una lesione di primo grado al bicipite femorale della coscia sinistra, tentativo rientro in campo dalla fine di novembre.",
+          "player": "De Silvestri",
+          "detail": "Il terzino out venerdì a Venezia  per un affaticamento muscolare al polpaccio. Da valutare in vista del prossimo turno di campionato.",
           "role": "Difesa"
         },
         {
@@ -66,9 +56,19 @@
           "role": "Altro"
         },
         {
-          "player": "De Silvestri",
-          "detail": "Il terzino out venerdì a Venezia  per un affaticamento muscolare al polpaccio. Da valutare in vista del prossimo turno di campionato.",
+          "player": "Miranda J.",
+          "detail": "il terzino KO a Parma il 7 novembre per una lesione di primo grado al bicipite femorale della coscia sinistra, tentativo rientro in campo dalla fine di novembre.",
           "role": "Difesa"
+        },
+        {
+          "player": "El Azzouzi O.",
+          "detail": "il centrocampista ai box per una lesione all'adduttore della coscia sinistra, recuperabile da inizio dicembre.",
+          "role": "Centrocampo"
+        },
+        {
+          "player": "Enem",
+          "detail": "Lavoro a parte negli ultimi giorni per l'attaccante a causa di un problema al tendine d'Achille. Out contro Udinese, Parma, Milan e Monza, forfait anche per venerdì a Venezia. Da valutare rientro tra i convocati in vista della sfida di campionato nella 14a giornata.",
+          "role": "Attacco"
         }
       ],
       "squalificati": [],
@@ -204,10 +204,15 @@
     },
     "Inter": {
       "team": "Inter",
-      "totale_assenze": 3,
+      "totale_assenze": 4,
       "assenze_attacco": 1,
-      "assenze_difesa": 1,
+      "assenze_difesa": 2,
       "infortunati": [
+        {
+          "player": "Martinez Jo.",
+          "detail": "Il portiere in tribuna sabato sera contro il Genoa per una contusione alla gamba. Da valutare.",
+          "role": "Difesa"
+        },
         {
           "player": "Bastoni",
           "detail": "Il difensore il 25 novembre in Champions League ha dovuto lasciare il campo per un risentimento al quadricipite della coscia sinistra, proverà a tornare arruolabile dalla metà di dicembre.",
@@ -226,7 +231,7 @@
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "3 infortunati, 0 squalificati"
+      "summary": "4 infortunati, 0 squalificati"
     },
     "Juventus": {
       "team": "Juventus",
@@ -240,14 +245,14 @@
           "role": "Altro"
         },
         {
+          "player": "Thuram K.",
+          "detail": "il centrocampista condizionato da una sindrome femoro-rotulea e, dopo un consulto medico a fine agosto, è stato sottoposto il 3 settembre a operazione chirurgica. Lungo stop, ipotizziamo un rientro da gennaio.",
+          "role": "Centrocampo"
+        },
+        {
           "player": "Grabara",
           "detail": "Il portiere out dal 20 settembre per una lesione al crociato anteriore del ginocchio destro. Operazione chirurgica e lungo stop, rientro da aprile.",
           "role": "Difesa"
-        },
-        {
-          "player": "Yildiz",
-          "detail": "l'attaccante turco, dopo la gara di Frosinone (23 agosto), ha lamentato un problema al piede. Operato il 31 agosto di osteosintesi della frattura della base del V metatarso del piede sinistro. Rientro in campo dalla fine di dicembre.",
-          "role": "Attacco"
         },
         {
           "player": "Locatelli",
@@ -255,9 +260,9 @@
           "role": "Centrocampo"
         },
         {
-          "player": "Thuram K.",
-          "detail": "il centrocampista condizionato da una sindrome femoro-rotulea e, dopo un consulto medico a fine agosto, è stato sottoposto il 3 settembre a operazione chirurgica. Lungo stop, ipotizziamo un rientro da gennaio.",
-          "role": "Centrocampo"
+          "player": "Yildiz",
+          "detail": "l'attaccante turco, dopo la gara di Frosinone (23 agosto), ha lamentato un problema al piede. Operato il 31 agosto di osteosintesi della frattura della base del V metatarso del piede sinistro. Rientro in campo dalla fine di dicembre.",
+          "role": "Attacco"
         }
       ],
       "squalificati": [],
@@ -334,14 +339,14 @@
     },
     "Milan": {
       "team": "Milan",
-      "totale_assenze": 6,
+      "totale_assenze": 8,
       "assenze_attacco": 0,
-      "assenze_difesa": 2,
+      "assenze_difesa": 4,
       "infortunati": [
         {
-          "player": "Saelemaekers",
-          "detail": "Il belga fermo da inizio ottobre per un problema alla caviglia destra e operata il 13 ottobre. Stop lungo e lo rivedremo in campo nel 2027 inoltrato (ipotesi da febbraio).",
-          "role": "Altro"
+          "player": "Bartesaghi",
+          "detail": "Il cursore di fascia dei rossoneri fuori causa per lunedì a Cagliari per una peritendinite alla gamba destra, da valutare in vista della 14a giornata.",
+          "role": "Difesa"
         },
         {
           "player": "Chukwueze",
@@ -355,8 +360,18 @@
         },
         {
           "player": "Modric",
-          "detail": "Il regista dei rossoneri non al meglio per un risentimento muscolare alla coscia e a forte rischio la sua presenza lunedì in campionato a Cagliari. Da valutare.",
+          "detail": "Il regista dei rossoneri non al meglio per un risentimento muscolare alla coscia e assente lunedì in campionato a Cagliari. Da valutare in vista della 14a giornata.",
           "role": "Centrocampo"
+        },
+        {
+          "player": "Saelemaekers",
+          "detail": "Il belga fermo da inizio ottobre per un problema alla caviglia destra e operata il 13 ottobre. Stop lungo e lo rivedremo in campo nel 2027 inoltrato (ipotesi da febbraio).",
+          "role": "Altro"
+        },
+        {
+          "player": "Pavlovic",
+          "detail": "Il difensore ancora non al meglio per noie fisiche e assente anche lunedì a Cagliari. Da valutare.",
+          "role": "Difesa"
         },
         {
           "player": "Gabbia",
@@ -371,7 +386,7 @@
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "6 infortunati, 0 squalificati"
+      "summary": "8 infortunati, 0 squalificati"
     },
     "Monza": {
       "team": "Monza",
@@ -386,7 +401,7 @@
         },
         {
           "player": "Ngonge",
-          "detail": "L'attaccante out lunedì scorso contro la Fiorentina per noie fisiche. Da valutare in vista del prossimo turno di campionato.",
+          "detail": "L'attaccante out anche per domenica contro la Roma per noie fisiche. Da valutare in vista del prossimo turno di campionato.",
           "role": "Attacco"
         },
         {
@@ -421,9 +436,9 @@
           "role": "Centrocampo"
         },
         {
-          "player": "Vergara",
-          "detail": "il centrocampista azzurro fermo dal 21 novembre per una lesione di alto grado del bicipite femorale della coscia sinistra. Lungo stop e ipotizziamo un rientro da febbraio.",
-          "role": "Centrocampo"
+          "player": "Lobotka",
+          "detail": "lo slovacco il 28 ottobre vittima a Monza di una lesione della sindesmosi tibio-peroneale senza instabilità, associata a lesione di basso grado del LPAA della caviglia sinistra. Recuperabile dalla metà di dicembre.",
+          "role": "Altro"
         },
         {
           "player": "Di Lorenzo",
@@ -441,9 +456,9 @@
           "role": "Difesa"
         },
         {
-          "player": "Lobotka",
-          "detail": "lo slovacco il 28 ottobre vittima a Monza di una lesione della sindesmosi tibio-peroneale senza instabilità, associata a lesione di basso grado del LPAA della caviglia sinistra. Recuperabile dalla metà di dicembre.",
-          "role": "Altro"
+          "player": "Vergara",
+          "detail": "il centrocampista azzurro fermo dal 21 novembre per una lesione di alto grado del bicipite femorale della coscia sinistra. Lungo stop e ipotizziamo un rientro da febbraio.",
+          "role": "Centrocampo"
         }
       ],
       "squalificati": [],
