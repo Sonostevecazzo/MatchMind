@@ -1,11 +1,11 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-11-29T15:58:26Z",
+  "last_updated": "2026-11-30T19:53:43Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
       "team": "Atalanta",
-      "totale_assenze": 4,
+      "totale_assenze": 5,
       "assenze_attacco": 0,
       "assenze_difesa": 4,
       "infortunati": [
@@ -15,9 +15,14 @@
           "role": "Difesa"
         },
         {
-          "player": "Carnesecchi",
-          "detail": "il portiere KO per un lesione del menisco mediale del ginocchio sinistro dalla sfida del 22 novembre contro l'Inter. Recuperabile da inizio gennaio.",
+          "player": "Kossounou",
+          "detail": "Il difensore frenato da una lesione muscolare di medio-alto grado del bicipite femorale della coscia sinistra alla vigilia della sfida di campionato contro la Juventus (del 20 settembre). Lungo stop, rientro dalla fine di novembre.",
           "role": "Difesa"
+        },
+        {
+          "player": "Raspadori",
+          "detail": "Sovraccarico al flessore della coscia destra, out con il Lecce.",
+          "role": "Altro"
         },
         {
           "player": "Pompei",
@@ -25,14 +30,14 @@
           "role": "Difesa"
         },
         {
-          "player": "Kossounou",
-          "detail": "Il difensore frenato da una lesione muscolare di medio-alto grado del bicipite femorale della coscia sinistra alla vigilia della sfida di campionato contro la Juventus (del 20 settembre). Lungo stop, rientro dalla fine di novembre.",
+          "player": "Carnesecchi",
+          "detail": "il portiere KO per un lesione del menisco mediale del ginocchio sinistro dalla sfida del 22 novembre contro l'Inter. Recuperabile da inizio gennaio.",
           "role": "Difesa"
         }
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "4 infortunati, 0 squalificati"
+      "summary": "5 infortunati, 0 squalificati"
     },
     "Bologna": {
       "team": "Bologna",
@@ -41,13 +46,18 @@
       "assenze_difesa": 3,
       "infortunati": [
         {
-          "player": "Happonen",
-          "detail": "Il portiere ai box per un trauma distorsivo del quinto dito della mano sinistra, recuperabile dalla prima metà di dicembre.",
-          "role": "Difesa"
+          "player": "Enem",
+          "detail": "Lavoro a parte negli ultimi giorni per l'attaccante a causa di un problema al tendine d'Achille. Out contro Udinese, Parma, Milan e Monza, forfait anche per venerdì a Venezia. Da valutare rientro tra i convocati in vista della sfida di campionato nella 14a giornata.",
+          "role": "Attacco"
         },
         {
-          "player": "De Silvestri",
-          "detail": "Il terzino out venerdì a Venezia  per un affaticamento muscolare al polpaccio. Da valutare in vista del prossimo turno di campionato.",
+          "player": "El Azzouzi O.",
+          "detail": "il centrocampista ai box per una lesione all'adduttore della coscia sinistra, recuperabile da inizio dicembre.",
+          "role": "Centrocampo"
+        },
+        {
+          "player": "Miranda J.",
+          "detail": "il terzino KO a Parma il 7 novembre per una lesione di primo grado al bicipite femorale della coscia sinistra, tentativo rientro in campo dalla fine di novembre.",
           "role": "Difesa"
         },
         {
@@ -56,19 +66,14 @@
           "role": "Altro"
         },
         {
-          "player": "Miranda J.",
-          "detail": "il terzino KO a Parma il 7 novembre per una lesione di primo grado al bicipite femorale della coscia sinistra, tentativo rientro in campo dalla fine di novembre.",
+          "player": "De Silvestri",
+          "detail": "Il terzino out venerdì a Venezia  per un affaticamento muscolare al polpaccio. Da valutare in vista del prossimo turno di campionato.",
           "role": "Difesa"
         },
         {
-          "player": "El Azzouzi O.",
-          "detail": "il centrocampista ai box per una lesione all'adduttore della coscia sinistra, recuperabile da inizio dicembre.",
-          "role": "Centrocampo"
-        },
-        {
-          "player": "Enem",
-          "detail": "Lavoro a parte negli ultimi giorni per l'attaccante a causa di un problema al tendine d'Achille. Out contro Udinese, Parma, Milan e Monza, forfait anche per venerdì a Venezia. Da valutare rientro tra i convocati in vista della sfida di campionato nella 14a giornata.",
-          "role": "Attacco"
+          "player": "Happonen",
+          "detail": "Il portiere ai box per un trauma distorsivo del quinto dito della mano sinistra, recuperabile dalla prima metà di dicembre.",
+          "role": "Difesa"
         }
       ],
       "squalificati": [],
@@ -209,14 +214,9 @@
       "assenze_difesa": 2,
       "infortunati": [
         {
-          "player": "Martinez Jo.",
-          "detail": "Il portiere in tribuna sabato sera contro il Genoa per una contusione alla gamba. Da valutare.",
-          "role": "Difesa"
-        },
-        {
-          "player": "Bastoni",
-          "detail": "Il difensore il 25 novembre in Champions League ha dovuto lasciare il campo per un risentimento al quadricipite della coscia sinistra, proverà a tornare arruolabile dalla metà di dicembre.",
-          "role": "Difesa"
+          "player": "Bonny",
+          "detail": "L'attaccante ai box per un risentimento muscolare ai flessori della coscia destra, rientro possibile dall'inizio di dicembre.",
+          "role": "Attacco"
         },
         {
           "player": "Calhanoglu",
@@ -224,9 +224,14 @@
           "role": "Altro"
         },
         {
-          "player": "Bonny",
-          "detail": "L'attaccante ai box per un risentimento muscolare ai flessori della coscia destra, rientro possibile dall'inizio di dicembre.",
-          "role": "Attacco"
+          "player": "Bastoni",
+          "detail": "Il difensore il 25 novembre in Champions League ha dovuto lasciare il campo per un risentimento al quadricipite della coscia sinistra, proverà a tornare arruolabile dalla metà di dicembre.",
+          "role": "Difesa"
+        },
+        {
+          "player": "Martinez Jo.",
+          "detail": "Il portiere in tribuna sabato sera contro il Genoa per una contusione alla gamba. Da valutare.",
+          "role": "Difesa"
         }
       ],
       "squalificati": [],
@@ -240,14 +245,14 @@
       "assenze_difesa": 1,
       "infortunati": [
         {
-          "player": "Gonzalez N.",
-          "detail": "L'argentino sta ultimando il recupero dal problema muscolare al polpaccio destro che lo ha frenato nelle ultime settimane. Da valutare, può tornare convocabile nella 14a giornata di campionato.",
-          "role": "Altro"
-        },
-        {
           "player": "Thuram K.",
           "detail": "il centrocampista condizionato da una sindrome femoro-rotulea e, dopo un consulto medico a fine agosto, è stato sottoposto il 3 settembre a operazione chirurgica. Lungo stop, ipotizziamo un rientro da gennaio.",
           "role": "Centrocampo"
+        },
+        {
+          "player": "Yildiz",
+          "detail": "l'attaccante turco, dopo la gara di Frosinone (23 agosto), ha lamentato un problema al piede. Operato il 31 agosto di osteosintesi della frattura della base del V metatarso del piede sinistro. Rientro in campo dalla fine di dicembre.",
+          "role": "Attacco"
         },
         {
           "player": "Grabara",
@@ -255,14 +260,14 @@
           "role": "Difesa"
         },
         {
+          "player": "Gonzalez N.",
+          "detail": "L'argentino sta ultimando il recupero dal problema muscolare al polpaccio destro che lo ha frenato nelle ultime settimane. Da valutare, può tornare convocabile nella 14a giornata di campionato.",
+          "role": "Altro"
+        },
+        {
           "player": "Locatelli",
           "detail": "il metronomo del centrocampo bianconero ha rimediato la rottura del menisco esterno del ginocchio. Verrà operato a Lione a stretto giro. Lungo stop e possibilità di rivederlo in campo da febbraio.",
           "role": "Centrocampo"
-        },
-        {
-          "player": "Yildiz",
-          "detail": "l'attaccante turco, dopo la gara di Frosinone (23 agosto), ha lamentato un problema al piede. Operato il 31 agosto di osteosintesi della frattura della base del V metatarso del piede sinistro. Rientro in campo dalla fine di dicembre.",
-          "role": "Attacco"
         }
       ],
       "squalificati": [],
@@ -344,8 +349,8 @@
       "assenze_difesa": 4,
       "infortunati": [
         {
-          "player": "Bartesaghi",
-          "detail": "Il cursore di fascia dei rossoneri fuori causa per lunedì a Cagliari per una peritendinite alla gamba destra, da valutare in vista della 14a giornata.",
+          "player": "Terracciano",
+          "detail": "il portiere non al meglio per noie fisiche, a rischio forfait anche nel prossimo turno di campionato contro il Cagliari. Condizioni da valutare nei prossimi allenamenti.",
           "role": "Difesa"
         },
         {
@@ -369,6 +374,11 @@
           "role": "Altro"
         },
         {
+          "player": "Bartesaghi",
+          "detail": "Il cursore di fascia dei rossoneri fuori causa per lunedì a Cagliari per una peritendinite alla gamba destra, da valutare in vista della 14a giornata.",
+          "role": "Difesa"
+        },
+        {
           "player": "Pavlovic",
           "detail": "Il difensore ancora non al meglio per noie fisiche e assente anche lunedì a Cagliari. Da valutare.",
           "role": "Difesa"
@@ -376,11 +386,6 @@
         {
           "player": "Gabbia",
           "detail": "il difensore KO l'11 ottobre contro il Sassuolo vittima di una lesione del flessore della coscia sinistra con parziale interessamento tendineo. Lo stop sarà lungo, anche con la terapia conservativa. Ipotesi rientro in campo da fine febbraio.",
-          "role": "Difesa"
-        },
-        {
-          "player": "Terracciano",
-          "detail": "il portiere non al meglio per noie fisiche, a rischio forfait anche nel prossimo turno di campionato contro il Cagliari. Condizioni da valutare nei prossimi allenamenti.",
           "role": "Difesa"
         }
       ],
@@ -421,9 +426,9 @@
       "assenze_difesa": 3,
       "infortunati": [
         {
-          "player": "Badiashile",
-          "detail": "il difensore KO il 24 ottobre contro la Roma per una lesione distrattiva di medio grado del retto femorale destro, recuperabile dalla fine di novembre.",
-          "role": "Difesa"
+          "player": "De Bruyne",
+          "detail": "Il centrocampista non al meglio per un lieve affaticamento muscolare alla gamba e verso il forfait per domenica sul campo del Sassuolo. Da valutare.",
+          "role": "Centrocampo"
         },
         {
           "player": "Santos A.",
@@ -431,18 +436,18 @@
           "role": "Attacco"
         },
         {
-          "player": "De Bruyne",
-          "detail": "Il centrocampista non al meglio per un lieve affaticamento muscolare alla gamba e verso il forfait per domenica sul campo del Sassuolo. Da valutare.",
-          "role": "Centrocampo"
-        },
-        {
-          "player": "Lobotka",
-          "detail": "lo slovacco il 28 ottobre vittima a Monza di una lesione della sindesmosi tibio-peroneale senza instabilità, associata a lesione di basso grado del LPAA della caviglia sinistra. Recuperabile dalla metà di dicembre.",
-          "role": "Altro"
+          "player": "Badiashile",
+          "detail": "il difensore KO il 24 ottobre contro la Roma per una lesione distrattiva di medio grado del retto femorale destro, recuperabile dalla fine di novembre.",
+          "role": "Difesa"
         },
         {
           "player": "Di Lorenzo",
           "detail": "il capitano azzurro costretto al cambio l'1 novembre contro la Juve per una lesione distrattiva del muscolo adduttore lungo della coscia sinistra, tentativo di recupero dalla fine di novembre.",
+          "role": "Altro"
+        },
+        {
+          "player": "Lobotka",
+          "detail": "lo slovacco il 28 ottobre vittima a Monza di una lesione della sindesmosi tibio-peroneale senza instabilità, associata a lesione di basso grado del LPAA della caviglia sinistra. Recuperabile dalla metà di dicembre.",
           "role": "Altro"
         },
         {
