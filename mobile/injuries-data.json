@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-12-04T22:17:37Z",
+  "last_updated": "2026-12-05T16:03:40Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -62,9 +62,9 @@
     },
     "Cagliari": {
       "team": "Cagliari",
-      "totale_assenze": 5,
+      "totale_assenze": 4,
       "assenze_attacco": 0,
-      "assenze_difesa": 1,
+      "assenze_difesa": 0,
       "infortunati": [
         {
           "player": "Felici",
@@ -75,11 +75,6 @@
           "player": "Liteta",
           "detail": "il centrocampista frenato da noie fisiche, da valutare in vista di lunedì nella 14a di campionato contro la Fiorentina.",
           "role": "Centrocampo"
-        },
-        {
-          "player": "Kofler",
-          "detail": "il difensore si è fermato il 30 novembre contro il Milan a causa di unnsovraccarico post-traumatico al ginocchio destro. Assente di certo lunedì a Firenze, da valutare in vista della 15a giornata di campionato.",
-          "role": "Difesa"
         },
         {
           "player": "Mina",
@@ -95,7 +90,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "4 infortunati, 1 squalificati"
+      "summary": "3 infortunati, 1 squalificati"
     },
     "Como": {
       "team": "Como",
@@ -141,7 +136,7 @@
         },
         {
           "player": "Pongracic",
-          "detail": "il difensore il 15 ottobre contro l'Inter ha rimediato una lesione mio-fasciale a carico del capo lungo del bicipite femorale della coscia destra, rientro dalla prima metà di dicembre.",
+          "detail": "il difensore il 15 ottobre contro l'Inter ha rimediato una lesione mio-fasciale a carico del capo lungo del bicipite femorale della coscia destra, rientro dalla seconda metà di dicembre.",
           "role": "Difesa"
         }
       ],
@@ -273,7 +268,7 @@
     },
     "Lazio": {
       "team": "Lazio",
-      "totale_assenze": 3,
+      "totale_assenze": 4,
       "assenze_attacco": 0,
       "assenze_difesa": 2,
       "infortunati": [
@@ -288,14 +283,19 @@
           "role": "Difesa"
         },
         {
+          "player": "Taylor K.",
+          "detail": "Il centrocampista il 25 novembre non ha terminato l'allenamento a causa di un edema muscolare alla gamba che lo ha poi escluso contro Torino e anche Atalanta. Recuperabile nel derby della 15a giornata di campionato.",
+          "role": "Centrocampo"
+        },
+        {
           "player": "Tavares N.",
-          "detail": "il terzino dei biancocelesti costretto al cambio l'8 novembre a Napoli a causa di un guaio muscolare al flessore della gamba. Recuperabile dalla prima metà di dicembre, sta provando a recuperare in extremis per domenica contro l’Atalanta.",
+          "detail": "il terzino dei biancocelesti costretto al cambio l'8 novembre a Napoli a causa di un guaio muscolare al flessore della gamba. Recuperabile dalla prima metà di dicembre, ci sarà nel derby della 15a.",
           "role": "Difesa"
         }
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "3 infortunati, 0 squalificati"
+      "summary": "4 infortunati, 0 squalificati"
     },
     "Lecce": {
       "team": "Lecce",
@@ -351,9 +351,9 @@
     },
     "Milan": {
       "team": "Milan",
-      "totale_assenze": 5,
+      "totale_assenze": 6,
       "assenze_attacco": 1,
-      "assenze_difesa": 2,
+      "assenze_difesa": 3,
       "infortunati": [
         {
           "player": "Terracciano",
@@ -363,6 +363,11 @@
         {
           "player": "Gabbia",
           "detail": "il difensore KO l'11 ottobre contro il Sassuolo vittima di una lesione del flessore della coscia sinistra con parziale interessamento tendineo. Lo stop sarà lungo, anche con la terapia conservativa. Ipotesi rientro in campo da fine febbraio.",
+          "role": "Difesa"
+        },
+        {
+          "player": "Gila",
+          "detail": "Il difensore frenato nella rifinitura di sabato per un'infiammazione al tendine rotuleo del ginocchio. Condizioni da valutare, di certo assente domenica sera contro il Parma al Meazza.",
           "role": "Difesa"
         },
         {
@@ -383,7 +388,7 @@
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "5 infortunati, 0 squalificati"
+      "summary": "6 infortunati, 0 squalificati"
     },
     "Monza": {
       "team": "Monza",
@@ -570,7 +575,7 @@
         },
         {
           "player": "Davis K.",
-          "detail": "l'attaccante sta curando una lesione al bicipite femorale destro, ipotizziamo un rientro tra i convocati dall'inizio di gennaio.",
+          "detail": "l'attaccante sta curando una lesione al bicipite femorale destro, ipotizziamo un rientro tra i convocati da gennaio (si teme verso la fine del mese).",
           "role": "Attacco"
         },
         {
