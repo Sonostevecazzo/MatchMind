@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-12-06T16:05:29Z",
+  "last_updated": "2026-12-07T20:27:04Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -67,6 +67,11 @@
       "assenze_difesa": 1,
       "infortunati": [
         {
+          "player": "Mina",
+          "detail": "il colombiano condizionato da una lesione di basso grado al quadricipite femorale, rientro dalla seconda metà di dicembre.",
+          "role": "Altro"
+        },
+        {
           "player": "Felici",
           "detail": "il centrocampista KO il 7 settembre contro il Lecce in casa vittima della rottura del legamento crociato anteriore. Verrà operato e costretto a un lungo stop (ipotizziamo un rientro da marzo).",
           "role": "Centrocampo"
@@ -80,11 +85,6 @@
           "player": "Kofler",
           "detail": "il difensore si è fermato il 30 novembre contro il Milan a causa di unnsovraccarico post-traumatico al ginocchio destro. Da sabato lavoro parziale col gruppo, convocabile nella 15a giornata di campionato.",
           "role": "Difesa"
-        },
-        {
-          "player": "Mina",
-          "detail": "il colombiano condizionato da una lesione di basso grado al quadricipite femorale, rientro dalla seconda metà di dicembre.",
-          "role": "Altro"
         }
       ],
       "squalificati": [
@@ -177,14 +177,14 @@
       "assenze_difesa": 1,
       "infortunati": [
         {
-          "player": "Ostigard",
-          "detail": "Il difensore alle prese con un problema fisico, non ci sarà neppure nel prossimo turno di campionato. Tempi di recupero da valutare, ma ipotizziamo un suo rientro solamente dalla sosta natalizia.",
-          "role": "Difesa"
-        },
-        {
           "player": "Colombo",
           "detail": "L'attaccante KO il 22 novembre sul campo del Sassuolo vittima di una lesione del legamento crociato anteriore del ginocchio destro. Operato il 3 dicembre a Lione, il suo campionato si è chiuso anzitempo.",
           "role": "Attacco"
+        },
+        {
+          "player": "Ostigard",
+          "detail": "Il difensore alle prese con un problema fisico, non ci sarà neppure nel prossimo turno di campionato. Tempi di recupero da valutare, ma ipotizziamo un suo rientro solamente dalla sosta natalizia.",
+          "role": "Difesa"
         }
       ],
       "squalificati": [
@@ -236,9 +236,9 @@
       "assenze_difesa": 2,
       "infortunati": [
         {
-          "player": "Cabal",
-          "detail": "Il difensore KO il 3 dicembre in Coppa Italia vittima di una disinserzione parziale del tendine del muscolo lungo adduttore. Assente in campionato domenica contro l'Udinese, verrà operato nei prossimi giorni e verranno poi valutati i tempi di recupero.",
-          "role": "Difesa"
+          "player": "Locatelli",
+          "detail": "il metronomo del centrocampo bianconero ha rimediato la rottura del menisco esterno del ginocchio. Verrà operato a Lione a stretto giro. Lungo stop e possibilità di rivederlo in campo da febbraio.",
+          "role": "Centrocampo"
         },
         {
           "player": "Grabara",
@@ -256,9 +256,9 @@
           "role": "Centrocampo"
         },
         {
-          "player": "Locatelli",
-          "detail": "il metronomo del centrocampo bianconero ha rimediato la rottura del menisco esterno del ginocchio. Verrà operato a Lione a stretto giro. Lungo stop e possibilità di rivederlo in campo da febbraio.",
-          "role": "Centrocampo"
+          "player": "Cabal",
+          "detail": "Il difensore KO il 3 dicembre in Coppa Italia vittima di una disinserzione parziale del tendine del muscolo lungo adduttore. Assente in campionato domenica contro l'Udinese, verrà operato nei prossimi giorni e verranno poi valutati i tempi di recupero.",
+          "role": "Difesa"
         }
       ],
       "squalificati": [
@@ -309,9 +309,9 @@
       "assenze_difesa": 1,
       "infortunati": [
         {
-          "player": "Pierotti",
-          "detail": "l'ala offensiva dei salentini ferma ai box per la frattura composta del malleolo mediale della caviglia destra rimediata nella seconda metà di ottobre, poi operato a inizio novembre. Lungo stop, ipotizziamo un rientro in campo da gennaio.",
-          "role": "Attacco"
+          "player": "Gandelman",
+          "detail": "Lavoro a parte in settimana a Martignano per il centrocampista a causa di un fastidioso mal di schiena, assente sabato a Napoli. Da valutare in vista della 15a giornata di campionato.",
+          "role": "Centrocampo"
         },
         {
           "player": "Ilic",
@@ -319,9 +319,9 @@
           "role": "Centrocampo"
         },
         {
-          "player": "Gandelman",
-          "detail": "Lavoro a parte in settimana a Martignano per il centrocampista a causa di un fastidioso mal di schiena, assente sabato a Napoli. Da valutare in vista della 15a giornata di campionato.",
-          "role": "Centrocampo"
+          "player": "Pierotti",
+          "detail": "l'ala offensiva dei salentini ferma ai box per la frattura composta del malleolo mediale della caviglia destra rimediata nella seconda metà di ottobre, poi operato a inizio novembre. Lungo stop, ipotizziamo un rientro in campo da gennaio.",
+          "role": "Attacco"
         },
         {
           "player": "Kaba",
@@ -438,14 +438,14 @@
           "role": "Difesa"
         },
         {
-          "player": "Lobotka",
-          "detail": "lo slovacco il 28 ottobre vittima a Monza di una lesione della sindesmosi tibio-peroneale senza instabilità, associata a lesione di basso grado del LPAA della caviglia sinistra. Recuperabile dalla seconda metà di dicembre.",
-          "role": "Altro"
-        },
-        {
           "player": "Meret",
           "detail": "Il portiere KO il 19 novembre in allenamento vittima della frattura della quinta vertebra lombare e ipotizziamo un rientro in campo da gennaio.",
           "role": "Difesa"
+        },
+        {
+          "player": "Lobotka",
+          "detail": "lo slovacco il 28 ottobre vittima a Monza di una lesione della sindesmosi tibio-peroneale senza instabilità, associata a lesione di basso grado del LPAA della caviglia sinistra. Recuperabile dalla seconda metà di dicembre.",
+          "role": "Altro"
         }
       ],
       "squalificati": [],
@@ -538,14 +538,14 @@
       "assenze_difesa": 1,
       "infortunati": [
         {
-          "player": "Rodriguez R.",
-          "detail": "Il difensore svizzero in recupero da una lesione tendinea di basso grado ai muscoli flessori della coscia sinistra, rientro possibile dalla metà di dicembre.",
-          "role": "Difesa"
-        },
-        {
           "player": "Cacciamani",
           "detail": "l'ala dei granata KO il 28 novembre contro la Lazio vittima di un'elongazione al bicipite femorale della coscia sinistra. Assente di certo domenica a Genova contro il Grifone, da valutare convocazione dalla metà di dicembre.",
           "role": "Attacco"
+        },
+        {
+          "player": "Rodriguez R.",
+          "detail": "Il difensore svizzero in recupero da una lesione tendinea di basso grado ai muscoli flessori della coscia sinistra, rientro possibile dalla metà di dicembre.",
+          "role": "Difesa"
         }
       ],
       "squalificati": [],
@@ -596,9 +596,9 @@
     },
     "Venezia": {
       "team": "Venezia",
-      "totale_assenze": 4,
+      "totale_assenze": 3,
       "assenze_attacco": 0,
-      "assenze_difesa": 3,
+      "assenze_difesa": 2,
       "infortunati": [
         {
           "player": "Sverko",
@@ -608,11 +608,6 @@
         {
           "player": "Franjic",
           "detail": "il difensore costretto al cambio a Milano contro i rossoneri a fine agosto per un guaio alla spalla che ha richiesto l'intervento chirurgico. Lungo stop e rientro dalla fine di dicembre.",
-          "role": "Difesa"
-        },
-        {
-          "player": "Correia T.",
-          "detail": "Il difensore assente contro Bologna e Juventus per noie fisiche, non ci sarà neppure lunedì contro il Sassuolo. Da valutare in vista della 15a giornata di campionato.",
           "role": "Difesa"
         }
       ],
@@ -624,7 +619,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "3 infortunati, 1 squalificati"
+      "summary": "2 infortunati, 1 squalificati"
     }
   }
 }
