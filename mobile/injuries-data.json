@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-12-10T23:42:48Z",
+  "last_updated": "2026-12-12T00:05:08Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -106,7 +106,7 @@
       "infortunati": [
         {
           "player": "Milla",
-          "detail": "il centrocampista KO il 29 novembre contro la Juve vittima di un guaio muscolare alla gamba e assente nel turno precedente a Monza. Da valutare in vista di sabato sera in casa contro il Bologna nella 15a di campionato.",
+          "detail": "il centrocampista KO il 29 novembre contro la Juve vittima di un guaio muscolare alla gamba e assente contro Bologna e Monza. Da valutare in vista della 16a di campionato.",
           "role": "Centrocampo"
         },
         {
@@ -131,18 +131,18 @@
       "assenze_difesa": 3,
       "infortunati": [
         {
-          "player": "Parisi",
-          "detail": "il cursore di fascia della Viola sta ultimando l'iter di recupero dall'infortunio al legamento crociato al ginocchio, punta a tornare convocabile dalla seconda metà di dicembre.",
+          "player": "Pongracic",
+          "detail": "il difensore il 15 ottobre contro l'Inter ha rimediato una lesione mio-fasciale a carico del capo lungo del bicipite femorale della coscia destra, rientro dalla seconda metà di dicembre e a valutare convocazione nella 16a.",
           "role": "Difesa"
         },
         {
           "player": "Valdepenas",
-          "detail": "il terzino mancino dei viola KO il 7 dicembre contro il Cagliari vittima di un guaio muscolare alla gamba. Condizioni da valutare, di certo assente domenica a Parma in campionato.",
+          "detail": "il terzino mancino dei viola KO il 7 dicembre contro il Cagliari vittima di un guaio muscolare alla gamba. Condizioni da valutare e di certo assente domenica a Parma in campionato, rischia un lungo stop.",
           "role": "Difesa"
         },
         {
-          "player": "Pongracic",
-          "detail": "il difensore il 15 ottobre contro l'Inter ha rimediato una lesione mio-fasciale a carico del capo lungo del bicipite femorale della coscia destra, rientro dalla seconda metà di dicembre.",
+          "player": "Parisi",
+          "detail": "il cursore di fascia della Viola sta ultimando l'iter di recupero dall'infortunio al legamento crociato al ginocchio, punta a tornare convocabile dalla seconda metà di dicembre.",
           "role": "Difesa"
         }
       ],
@@ -180,7 +180,7 @@
       "infortunati": [
         {
           "player": "Ostigard",
-          "detail": "Il difensore alle prese con un problema fisico, non ci sarà neppure nel prossimo turno di campionato. Tempi di recupero da valutare, ma ipotizziamo un suo rientro solamente dalla sosta natalizia.",
+          "detail": "Il difensore alle prese con una sindrome da ipotensione liquorale, trattata l'1 dicembre mediante una procedura terapeutica mininvasiva (blood patch epidurale), con progressivo miglioramento del quadro clinico. Assente nel prossimo turno di campionato, ipotizziamo un suo rientro solamente dalla sosta natalizia.",
           "role": "Difesa"
         },
         {
@@ -201,28 +201,18 @@
     },
     "Inter": {
       "team": "Inter",
-      "totale_assenze": 6,
+      "totale_assenze": 4,
       "assenze_attacco": 0,
       "assenze_difesa": 2,
       "infortunati": [
         {
-          "player": "Thuram",
-          "detail": "Il francese KO il 9 dicembre in Champions League per un problema muscolare al flessore che andrà valutato. Verso il forfait intanto per domenica in campionato contro il Torino.",
-          "role": "Altro"
-        },
-        {
-          "player": "Zielinski",
-          "detail": "Il polacco mercoledì sera in Champions League a Dortmund ha ravvisato un nuovo fastidio al piede che andrà valutato. A rischio la sua convocazione domenica in campionato contro il Torino.",
-          "role": "Altro"
+          "player": "Bastoni",
+          "detail": "Il difensore il 25 novembre in Champions League ha dovuto lasciare il campo per un risentimento al quadricipite della coscia sinistra, proverà a tornare arruolabile dalla metà di dicembre.",
+          "role": "Difesa"
         },
         {
           "player": "Carlos Augusto",
           "detail": "il difensore ai box per un lieve risentimento al soleo della gamba destra, recuperabile dalla seconda metà di dicembre.",
-          "role": "Difesa"
-        },
-        {
-          "player": "Bastoni",
-          "detail": "Il difensore il 25 novembre in Champions League ha dovuto lasciare il campo per un risentimento al quadricipite della coscia sinistra, proverà a tornare arruolabile dalla metà di dicembre.",
           "role": "Difesa"
         },
         {
@@ -239,7 +229,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "5 infortunati, 1 squalificati"
+      "summary": "3 infortunati, 1 squalificati"
     },
     "Juventus": {
       "team": "Juventus",
@@ -248,21 +238,6 @@
       "assenze_difesa": 2,
       "infortunati": [
         {
-          "player": "Cabal",
-          "detail": "Il difensore KO il 3 dicembre in Coppa Italia vittima di una disinserzione parziale del tendine del muscolo lungo adduttore. Lungo stop, ipotesi rientro dalla metà di febbraio.",
-          "role": "Difesa"
-        },
-        {
-          "player": "Locatelli",
-          "detail": "il metronomo del centrocampo bianconero ha rimediato la rottura del menisco esterno del ginocchio. Verrà operato a Lione a stretto giro. Lungo stop e possibilità di rivederlo in campo da febbraio.",
-          "role": "Centrocampo"
-        },
-        {
-          "player": "Thuram K.",
-          "detail": "il centrocampista condizionato da una sindrome femoro-rotulea e, dopo un consulto medico a fine agosto, è stato sottoposto il 3 settembre a operazione chirurgica. Lungo stop, ipotizziamo un rientro da metà gennaio.",
-          "role": "Centrocampo"
-        },
-        {
           "player": "Yildiz",
           "detail": "l'attaccante turco, dopo la gara di Frosinone (23 agosto), ha lamentato un problema al piede. Operato il 31 agosto di osteosintesi della frattura della base del V metatarso del piede sinistro, sta ora riprendendo il lavoro sul campo d'allenamento. Rientro possibile tra i convocati dalla seconda metà di dicembre.",
           "role": "Attacco"
@@ -270,6 +245,21 @@
         {
           "player": "Grabara",
           "detail": "Il portiere out dal 20 settembre per una lesione al crociato anteriore del ginocchio destro. Operazione chirurgica e lungo stop, rientro da aprile.",
+          "role": "Difesa"
+        },
+        {
+          "player": "Thuram K.",
+          "detail": "il centrocampista condizionato da una sindrome femoro-rotulea e, dopo un consulto medico a fine agosto, è stato sottoposto il 3 settembre a operazione chirurgica. Lungo stop, ipotizziamo un rientro da metà gennaio.",
+          "role": "Centrocampo"
+        },
+        {
+          "player": "Locatelli",
+          "detail": "il metronomo del centrocampo bianconero ha rimediato la rottura del menisco esterno del ginocchio. Verrà operato a Lione a stretto giro. Lungo stop e possibilità di rivederlo in campo da febbraio.",
+          "role": "Centrocampo"
+        },
+        {
+          "player": "Cabal",
+          "detail": "Il difensore KO il 3 dicembre in Coppa Italia vittima di una disinserzione parziale del tendine del muscolo lungo adduttore. Lungo stop, ipotesi rientro dalla metà di febbraio.",
           "role": "Difesa"
         }
       ],
@@ -359,11 +349,6 @@
       "assenze_difesa": 2,
       "infortunati": [
         {
-          "player": "Terracciano",
-          "detail": "il portiere non al meglio per noie fisiche, a rischio forfait anche nel prossimo turno di campionato contro il Napoli. Condizioni da valutare nei prossimi allenamenti.",
-          "role": "Difesa"
-        },
-        {
           "player": "Chukwueze",
           "detail": "Il nigeriano dal 21 ottobre fermato dalla rottura del tendine del muscolo tensore della fascia lata dell'anca sinistra. Operato il 4 novembre, lungo stop. Ipotesi di rientro in campo da aprile.",
           "role": "Altro"
@@ -387,6 +372,11 @@
           "player": "Gabbia",
           "detail": "il difensore KO l'11 ottobre contro il Sassuolo vittima di una lesione del flessore della coscia sinistra con parziale interessamento tendineo. Lo stop sarà lungo, anche con la terapia conservativa. Ipotesi rientro in campo da fine febbraio.",
           "role": "Difesa"
+        },
+        {
+          "player": "Terracciano",
+          "detail": "il portiere fermo da ottobre per un problema alla spalla, possibile rivederlo tra i convocati dal mese di gennaio.",
+          "role": "Difesa"
         }
       ],
       "squalificati": [],
@@ -395,10 +385,20 @@
     },
     "Monza": {
       "team": "Monza",
-      "totale_assenze": 2,
+      "totale_assenze": 4,
       "assenze_attacco": 1,
-      "assenze_difesa": 0,
+      "assenze_difesa": 1,
       "infortunati": [
+        {
+          "player": "Lucchesi",
+          "detail": "il difensore alle prese con un'infiammazione al ginocchio, forfait per lunedì contro la Juventus. Da valutare in vista della 16a giornata di A.",
+          "role": "Difesa"
+        },
+        {
+          "player": "Birindelli",
+          "detail": "Non al meglio per un guaio alla caviglia lamentato il 5 dicembre contro il Como. Da valutare i tempi di recupero, ma il suo 2026 è terminato anzitempo.",
+          "role": "Altro"
+        },
         {
           "player": "Ngonge",
           "detail": "L'attaccante out anche per lunedì contro la Juve per noie fisiche. Da valutare in vista del prossimo turno di campionato.",
@@ -413,7 +413,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "1 infortunati, 1 squalificati"
+      "summary": "3 infortunati, 1 squalificati"
     },
     "Napoli": {
       "team": "Napoli",
@@ -423,12 +423,12 @@
       "infortunati": [
         {
           "player": "Meret",
-          "detail": "Il portiere KO il 19 novembre in allenamento vittima della frattura della quinta vertebra lombare e ipotizziamo un rientro in campo da gennaio.",
+          "detail": "Il portiere KO il 19 novembre in allenamento vittima della frattura della quinta vertebra lombare e ipotizziamo un rientro in campo da fine gennaio.",
           "role": "Difesa"
         },
         {
           "player": "Buongiorno",
-          "detail": "il difensore operato nella seconda metà di luglio al menisco del ginocchio destro. Sta recuperando lentamente, ipotizziamo possa tornare arruolabile da fine dicembre.",
+          "detail": "il difensore operato nella seconda metà di luglio al menisco del ginocchio destro. Sta recuperando lentamente, ipotizziamo possa tornare arruolabile dalla prima metà di gennaio.",
           "role": "Difesa"
         },
         {
@@ -438,7 +438,7 @@
         },
         {
           "player": "Neres",
-          "detail": "il brasiliano ai box per un guaio fisico che rimane da valutare, di certo assente domenica sera contro il Milan.",
+          "detail": "il brasiliano ai box per un guaio fisico che rimane da valutare. Di certo assente domenica sera contro il Milan, proverà a esserci il 20 dicembre a Bergamo, altrimenti rientrerà tra i convocati da inizio gennaio.",
           "role": "Altro"
         }
       ],
@@ -480,14 +480,19 @@
     },
     "Roma": {
       "team": "Roma",
-      "totale_assenze": 3,
+      "totale_assenze": 4,
       "assenze_attacco": 0,
-      "assenze_difesa": 1,
+      "assenze_difesa": 2,
       "infortunati": [
         {
-          "player": "Pellegrini Lo.",
-          "detail": "Il centrocampista dei giallorossi il 20 ottobre in Champions League ha rimediato una lesione di alto grado in corrispondenza della giunzione muscolo - tendinea distale del muscolo semitendinoso della coscia destra. Stop lungo, ipotizziamo un rientro dalla fine di dicembre.",
-          "role": "Centrocampo"
+          "player": "Mancini",
+          "detail": "nell'allenamento del 9 dicembre il difensore ha rimediato una lesione di secondo grado del complesso capsulo-legamentoso laterale della caviglia, assente domenica contro la Lazio. Rischio operazione, tempi di recupero da valutare.",
+          "role": "Difesa"
+        },
+        {
+          "player": "Rensch",
+          "detail": "Il difensore KO a Manchester in Champions League il 3 novembre per una lesione di primo grado dell'adduttore lungo di destra, poi il 24 novembre nuovo stop muscolare (lesione di secondo grado all'addutore sinistro). Rientro in campo dalla seconda metà di dicembre.",
+          "role": "Difesa"
         },
         {
           "player": "Wesley",
@@ -495,20 +500,20 @@
           "role": "Altro"
         },
         {
-          "player": "Rensch",
-          "detail": "Il difensore KO a Manchester in Champions League il 3 novembre per una lesione di primo grado dell'adduttore lungo di destra, poi il 24 novembre nuovo stop muscolare (lesione di secondo grado all'addutore sinistro). Rientro in campo dalla seconda metà di dicembre.",
-          "role": "Difesa"
+          "player": "Pellegrini Lo.",
+          "detail": "Il centrocampista dei giallorossi il 20 ottobre in Champions League ha rimediato una lesione di alto grado in corrispondenza della giunzione muscolo - tendinea distale del muscolo semitendinoso della coscia destra. Stop lungo, ipotizziamo un rientro dalla fine di dicembre.",
+          "role": "Centrocampo"
         }
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "3 infortunati, 0 squalificati"
+      "summary": "4 infortunati, 0 squalificati"
     },
     "Sassuolo": {
       "team": "Sassuolo",
-      "totale_assenze": 6,
+      "totale_assenze": 7,
       "assenze_attacco": 1,
-      "assenze_difesa": 1,
+      "assenze_difesa": 2,
       "infortunati": [
         {
           "player": "Boloca",
@@ -516,19 +521,24 @@
           "role": "Centrocampo"
         },
         {
+          "player": "Leysen F.",
+          "detail": "il difensore KO l'11 ottobre contro il Milan vittima di una lesione al crociato anteriore del ginocchio sinistro. Lungo stop, ipotesi rientro in campo da aprile.",
+          "role": "Difesa"
+        },
+        {
           "player": "Konè I.",
-          "detail": "il centrocampista canadese vittima a giugno nella gara dei Mondiali di una rottura di tibia e perone. Operato, punta a tornare in campo da fine dicembre.",
+          "detail": "il centrocampista canadese vittima a giugno nella gara dei Mondiali di una rottura di tibia e perone. Operato, punta a tornare in campo da inizio gennaio.",
           "role": "Attacco"
+        },
+        {
+          "player": "Turati",
+          "detail": "Il portiere costretto al cambio il 3 dicembre in Coppa Italia contro la Juve per un problema fisico. Assente contro Lecce e Venezia, da valutare il rientro tra i convocati dalla 16a di campionato.",
+          "role": "Difesa"
         },
         {
           "player": "Adzic",
           "detail": "Il centrocampista fermo da metà novembre a causa di un fastidio al ginocchio (gli accertamenti diagnostici hanno evidenziato un piccolo distacco osteo-condrale) e operato il 26 novembre. Lungo stop, la sua stagione è, presumibilmente, terminata anzitempo.",
           "role": "Centrocampo"
-        },
-        {
-          "player": "Leysen F.",
-          "detail": "il difensore KO l'11 ottobre contro il Milan vittima di una lesione al crociato anteriore del ginocchio sinistro. Lungo stop, ipotesi rientro in campo da aprile.",
-          "role": "Difesa"
         }
       ],
       "squalificati": [
@@ -544,7 +554,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "4 infortunati, 2 squalificati"
+      "summary": "5 infortunati, 2 squalificati"
     },
     "Torino": {
       "team": "Torino",
@@ -574,9 +584,9 @@
       "assenze_difesa": 2,
       "infortunati": [
         {
-          "player": "Zanoli",
-          "detail": "Il cursore di fascia dei friulani vittima di una lesione all'adduttore sinistro, recuperabile dalla fine di dicembre.",
-          "role": "Difesa"
+          "player": "Davis K.",
+          "detail": "l'attaccante sta curando una lesione al bicipite femorale destro, ipotizziamo un rientro tra i convocati da gennaio (si teme verso la fine del mese).",
+          "role": "Attacco"
         },
         {
           "player": "Gueye",
@@ -584,14 +594,14 @@
           "role": "Attacco"
         },
         {
-          "player": "Davis K.",
-          "detail": "l'attaccante sta curando una lesione al bicipite femorale destro, ipotizziamo un rientro tra i convocati da gennaio (si teme verso la fine del mese).",
-          "role": "Attacco"
-        },
-        {
           "player": "Piotrowski",
           "detail": "il centrocampista non al meglio per un trauma distrattivo al polpaccio sinistro e recuperabile dalla seconda metà di dicembre.",
           "role": "Centrocampo"
+        },
+        {
+          "player": "Zanoli",
+          "detail": "Il cursore di fascia dei friulani vittima di una lesione all'adduttore sinistro, recuperabile dalla fine di dicembre.",
+          "role": "Difesa"
         },
         {
           "player": "Bertola",
