@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-12-12T22:53:07Z",
+  "last_updated": "2026-12-13T22:30:25Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -126,7 +126,7 @@
     },
     "Fiorentina": {
       "team": "Fiorentina",
-      "totale_assenze": 3,
+      "totale_assenze": 4,
       "assenze_attacco": 0,
       "assenze_difesa": 3,
       "infortunati": [
@@ -144,11 +144,16 @@
           "player": "Parisi",
           "detail": "il cursore di fascia della Viola sta ultimando l'iter di recupero dall'infortunio al legamento crociato al ginocchio, punta a tornare convocabile dalla seconda metà di dicembre.",
           "role": "Difesa"
+        },
+        {
+          "player": "Goncalves P.",
+          "detail": "Il centrocampista offensivo dei viola in tribuna domenica a Parma per un affaticamento muscolare alla gamba che andrà valutato nei prossimi giorni.",
+          "role": "Centrocampo"
         }
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "3 infortunati, 0 squalificati"
+      "summary": "4 infortunati, 0 squalificati"
     },
     "Frosinone": {
       "team": "Frosinone",
@@ -253,8 +258,8 @@
           "role": "Attacco"
         },
         {
-          "player": "Locatelli",
-          "detail": "il metronomo del centrocampo bianconero ha rimediato la rottura del menisco esterno del ginocchio. Verrà operato a Lione a stretto giro. Lungo stop e possibilità di rivederlo in campo da febbraio.",
+          "player": "Thuram K.",
+          "detail": "il centrocampista condizionato da una sindrome femoro-rotulea e, dopo un consulto medico a fine agosto, è stato sottoposto il 3 settembre a operazione chirurgica. Lungo stop, ipotizziamo un rientro da metà gennaio.",
           "role": "Centrocampo"
         },
         {
@@ -263,8 +268,8 @@
           "role": "Difesa"
         },
         {
-          "player": "Thuram K.",
-          "detail": "il centrocampista condizionato da una sindrome femoro-rotulea e, dopo un consulto medico a fine agosto, è stato sottoposto il 3 settembre a operazione chirurgica. Lungo stop, ipotizziamo un rientro da metà gennaio.",
+          "player": "Locatelli",
+          "detail": "il metronomo del centrocampo bianconero ha rimediato la rottura del menisco esterno del ginocchio. Verrà operato a Lione a stretto giro. Lungo stop e possibilità di rivederlo in campo da febbraio.",
           "role": "Centrocampo"
         }
       ],
