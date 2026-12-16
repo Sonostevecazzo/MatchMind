@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-12-16T02:44:58Z",
+  "last_updated": "2026-12-16T17:44:34Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -26,7 +26,7 @@
     },
     "Bologna": {
       "team": "Bologna",
-      "totale_assenze": 5,
+      "totale_assenze": 6,
       "assenze_attacco": 1,
       "assenze_difesa": 1,
       "infortunati": [
@@ -46,6 +46,11 @@
           "role": "Attacco"
         },
         {
+          "player": "Orsolini",
+          "detail": "Il centrocampista offensivo dei rossoblù il 15 dicembre in Coppa Italia ha rimediato una forte contusione alla schiena e salterà la trasferta di domenica contro la Fiorentina in campionato. Da valutare in vista della 17a giornata.",
+          "role": "Centrocampo"
+        },
+        {
           "player": "Ferguson",
           "detail": "il centrocampista fermo da metà dicembre per una lesione di secondo grado al retto femorale destro, recuperabile dall'inizio di febbraio.",
           "role": "Centrocampo"
@@ -59,7 +64,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "4 infortunati, 1 squalificati"
+      "summary": "5 infortunati, 1 squalificati"
     },
     "Cagliari": {
       "team": "Cagliari",
@@ -338,7 +343,7 @@
     },
     "Milan": {
       "team": "Milan",
-      "totale_assenze": 7,
+      "totale_assenze": 6,
       "assenze_attacco": 0,
       "assenze_difesa": 3,
       "infortunati": [
@@ -351,11 +356,6 @@
           "player": "Chukwueze",
           "detail": "Il nigeriano dal 21 ottobre fermato dalla rottura del tendine del muscolo tensore della fascia lata dell'anca sinistra. Operato il 4 novembre, lungo stop. Ipotesi di rientro in campo da aprile.",
           "role": "Altro"
-        },
-        {
-          "player": "Loftus-Cheek",
-          "detail": "il centrocampista in recupero da una lesione muscolare al flessore ravvisato sul finire del match di Udine (25 ottobre). Recuperabile dalla seconda metà di dicembre, ma da valutare la convocazione già sabato contro il Como.",
-          "role": "Centrocampo"
         },
         {
           "player": "Saelemaekers",
@@ -380,7 +380,7 @@
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "7 infortunati, 0 squalificati"
+      "summary": "6 infortunati, 0 squalificati"
     },
     "Monza": {
       "team": "Monza",
