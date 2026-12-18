@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-12-17T19:29:45Z",
+  "last_updated": "2026-12-18T13:34:39Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -47,7 +47,7 @@
         },
         {
           "player": "Orsolini",
-          "detail": "Il centrocampista offensivo dei rossoblù il 15 dicembre in Coppa Italia ha rimediato una forte contusione alla schiena e salterà la trasferta di domenica contro la Fiorentina in campionato. Da valutare in vista della 17a giornata.",
+          "detail": "Il centrocampista offensivo dei rossoblù il 15 dicembre in Coppa Italia ha rimediato una forte contusione all'emitorace sinistro e salterà la trasferta di domenica contro la Fiorentina in campionato. Da valutare in vista della 17a giornata.",
           "role": "Centrocampo"
         },
         {
@@ -174,15 +174,10 @@
     },
     "Genoa": {
       "team": "Genoa",
-      "totale_assenze": 3,
+      "totale_assenze": 2,
       "assenze_attacco": 1,
-      "assenze_difesa": 1,
+      "assenze_difesa": 0,
       "infortunati": [
-        {
-          "player": "Ostigard",
-          "detail": "Il difensore alle prese con una sindrome da ipotensione liquorale, trattata l'1 dicembre mediante una procedura terapeutica mininvasiva (blood patch epidurale), con progressivo miglioramento del quadro clinico. Assente nel prossimo turno di campionato, ipotizziamo un suo rientro solamente dalla sosta natalizia.",
-          "role": "Difesa"
-        },
         {
           "player": "Colombo",
           "detail": "L'attaccante KO il 22 novembre sul campo del Sassuolo vittima di una lesione del legamento crociato anteriore del ginocchio destro. Operato il 3 dicembre a Lione, il suo campionato si è chiuso anzitempo.",
@@ -197,7 +192,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "2 infortunati, 1 squalificati"
+      "summary": "1 infortunati, 1 squalificati"
     },
     "Inter": {
       "team": "Inter",
@@ -490,7 +485,7 @@
         },
         {
           "player": "Mancini",
-          "detail": "nell'allenamento del 9 dicembre il difensore ha rimediato una lesione di secondo grado del complesso capsulo-legamentoso laterale della caviglia. Rischio operazione, tempi di recupero da valutare (senza operazione potrebbe rivedersi dalla metà di gennaio).",
+          "detail": "nell'allenamento del 9 dicembre il difensore ha rimediato una lesione di secondo grado del complesso capsulo-legamentoso laterale della caviglia. Rischio operazione, tempi di recupero da valutare (senza operazione potrebbe rivedersi dalla prima metà di gennaio).",
           "role": "Difesa"
         },
         {
@@ -580,19 +575,14 @@
     },
     "Udinese": {
       "team": "Udinese",
-      "totale_assenze": 4,
-      "assenze_attacco": 2,
+      "totale_assenze": 3,
+      "assenze_attacco": 1,
       "assenze_difesa": 1,
       "infortunati": [
         {
           "player": "Zanoli",
           "detail": "Il cursore di fascia dei friulani vittima di una lesione all'adduttore sinistro, recuperabile dalla fine di dicembre.",
           "role": "Difesa"
-        },
-        {
-          "player": "Gueye",
-          "detail": "L'attaccante vittima di un problema alla caviglia a fine settembre. Ha deciso di operarsi, lungo stop di circa tre mesi e possibile ritorno in campo da fine gennaio.",
-          "role": "Attacco"
         },
         {
           "player": "Davis K.",
@@ -608,7 +598,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "3 infortunati, 1 squalificati"
+      "summary": "2 infortunati, 1 squalificati"
     },
     "Venezia": {
       "team": "Venezia",
