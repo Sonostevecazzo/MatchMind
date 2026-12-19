@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-12-18T19:27:10Z",
+  "last_updated": "2026-12-19T12:54:40Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -84,7 +84,7 @@
         },
         {
           "player": "Liteta",
-          "detail": "il centrocampista frenato da noie fisiche, da valutare in vista di domenica nella 16a di campionato contro il Torino.",
+          "detail": "il centrocampista frenato da noie fisiche, da valutare in vista della 17a di campionato.",
           "role": "Centrocampo"
         },
         {
@@ -232,7 +232,7 @@
     },
     "Juventus": {
       "team": "Juventus",
-      "totale_assenze": 4,
+      "totale_assenze": 5,
       "assenze_attacco": 0,
       "assenze_difesa": 2,
       "infortunati": [
@@ -247,6 +247,11 @@
           "role": "Difesa"
         },
         {
+          "player": "Yildiz",
+          "detail": "il turco non al meglio per una sindrome influenzale lamentata venerdì, non convocato per sabato sera a Roma. Rientro dalla 17a giornata di campionato.",
+          "role": "Altro"
+        },
+        {
           "player": "Thuram K.",
           "detail": "il centrocampista condizionato da una sindrome femoro-rotulea e, dopo un consulto medico a fine agosto, è stato sottoposto il 3 settembre a operazione chirurgica. Lungo stop, rientro in campo da metà gennaio.",
           "role": "Centrocampo"
@@ -259,7 +264,7 @@
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "4 infortunati, 0 squalificati"
+      "summary": "5 infortunati, 0 squalificati"
     },
     "Lazio": {
       "team": "Lazio",
@@ -395,7 +400,7 @@
     },
     "Napoli": {
       "team": "Napoli",
-      "totale_assenze": 5,
+      "totale_assenze": 6,
       "assenze_attacco": 1,
       "assenze_difesa": 3,
       "infortunati": [
@@ -420,6 +425,11 @@
           "role": "Centrocampo"
         },
         {
+          "player": "De Bruyne",
+          "detail": "il belga condizionato da un fastidio alla caviglia, ancora venerdì ha lavorato in personalizzato a Castelvolturno. Assente per domenica a Bergamo. Da valutare.",
+          "role": "Altro"
+        },
+        {
           "player": "Giovane",
           "detail": "L'attaccante KO il 16 dicembre in Coppa Italia vittima di una lesione di alto grado del bicipite femorale destro, rientro in campo da metà febbraio.",
           "role": "Attacco"
@@ -427,17 +437,22 @@
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "5 infortunati, 0 squalificati"
+      "summary": "6 infortunati, 0 squalificati"
     },
     "Parma": {
       "team": "Parma",
-      "totale_assenze": 4,
+      "totale_assenze": 5,
       "assenze_attacco": 0,
-      "assenze_difesa": 1,
+      "assenze_difesa": 2,
       "infortunati": [
         {
           "player": "Diego Carlos",
           "detail": "Il difensore si è fermato nell'allenamento del 12 dicembre vittima di una lesione di basso grado del muscolo pettineo della coscia sinistra, recuperabile dalla prima metà di gennaio.",
+          "role": "Difesa"
+        },
+        {
+          "player": "Britschgi",
+          "detail": "Il difensore si è fermato nella rifinitura di venerdì pomeriggio per un affaticamento muscolare alla gamba destra e non è stato convocato contro il Sassuolo. Da valutare.",
           "role": "Difesa"
         }
       ],
@@ -459,7 +474,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "1 infortunati, 3 squalificati"
+      "summary": "2 infortunati, 3 squalificati"
     },
     "Roma": {
       "team": "Roma",
@@ -569,14 +584,14 @@
       "assenze_difesa": 1,
       "infortunati": [
         {
-          "player": "Zanoli",
-          "detail": "Il cursore di fascia dei friulani vittima di una lesione all'adduttore sinistro, recuperabile dalla fine di dicembre.",
-          "role": "Difesa"
-        },
-        {
           "player": "Davis K.",
           "detail": "l'attaccante sta curando una lesione al bicipite femorale destro, ipotizziamo un rientro tra i convocati da gennaio (si teme verso la fine del mese).",
           "role": "Attacco"
+        },
+        {
+          "player": "Zanoli",
+          "detail": "Il cursore di fascia dei friulani vittima di una lesione all'adduttore sinistro, recuperabile dalla fine di dicembre.",
+          "role": "Difesa"
         }
       ],
       "squalificati": [
