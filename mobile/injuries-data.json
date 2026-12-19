@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-12-19T12:54:40Z",
+  "last_updated": "2026-12-19T18:58:52Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -26,15 +26,10 @@
     },
     "Bologna": {
       "team": "Bologna",
-      "totale_assenze": 7,
+      "totale_assenze": 6,
       "assenze_attacco": 2,
-      "assenze_difesa": 1,
+      "assenze_difesa": 0,
       "infortunati": [
-        {
-          "player": "Vitik",
-          "detail": "Il difensore si è allenato a parte negli ultimi giorni per una tendinopatia achillea al piede sinistro; già non convocato per sabato scorso contro il Como, da valutare in vista di domenica a Firenze.",
-          "role": "Difesa"
-        },
         {
           "player": "Holm",
           "detail": "Lo svedese KO in Nazionale il 26 settembre vittima di un problema al tendine della coscia destra. Ha deciso di operarsi e affronterà un lungo stop. Ipotesi di rientro in campo da fine febbraio.",
@@ -69,7 +64,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "6 infortunati, 1 squalificati"
+      "summary": "5 infortunati, 1 squalificati"
     },
     "Cagliari": {
       "team": "Cagliari",
@@ -488,14 +483,14 @@
           "role": "Difesa"
         },
         {
-          "player": "Mancini",
-          "detail": "nell'allenamento del 9 dicembre il difensore ha rimediato una lesione di secondo grado del complesso capsulo-legamentoso laterale della caviglia. Rischio operazione, tempi di recupero da valutare (senza operazione potrebbe rivedersi dalla prima metà di gennaio).",
-          "role": "Difesa"
-        },
-        {
           "player": "Wesley",
           "detail": "il brasiliano KO in campionato a Bologna il 5 dicembre vittima di una lesione di grado intermedio del muscolo adduttore lungo della gamba sinistra. Recuperabile dalla prima metà di gennaio.",
           "role": "Altro"
+        },
+        {
+          "player": "Mancini",
+          "detail": "nell'allenamento del 9 dicembre il difensore ha rimediato una lesione di secondo grado del complesso capsulo-legamentoso laterale della caviglia. Rischio operazione, tempi di recupero da valutare (senza operazione potrebbe rivedersi dalla prima metà di gennaio).",
+          "role": "Difesa"
         },
         {
           "player": "Pellegrini Lo.",
@@ -552,18 +547,13 @@
     },
     "Torino": {
       "team": "Torino",
-      "totale_assenze": 3,
+      "totale_assenze": 2,
       "assenze_attacco": 0,
-      "assenze_difesa": 2,
+      "assenze_difesa": 1,
       "infortunati": [
         {
           "player": "Belghali",
           "detail": "il cursore di fascia destra dei granata frenato da una lussazione alla spalla destra da trauma contusivo nel match di Genova (6 dicembre). Operato, recuperabile dalla prima metà di febbraio.",
-          "role": "Difesa"
-        },
-        {
-          "player": "Rodriguez R.",
-          "detail": "Il difensore svizzero in recupero da una lesione tendinea di basso grado ai muscoli flessori della coscia sinistra, rientro possibile dalla fine di dicembre.",
           "role": "Difesa"
         }
       ],
@@ -575,7 +565,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "2 infortunati, 1 squalificati"
+      "summary": "1 infortunati, 1 squalificati"
     },
     "Udinese": {
       "team": "Udinese",
