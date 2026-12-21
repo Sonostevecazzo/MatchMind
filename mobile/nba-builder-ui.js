@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const KEY="matchmind-manual-selections-v1", $=id=>document.getElementById(id);
-const state={games:[],proposal:[],loading:false,query:"",date:"",shown:16};
+const state={games:[],proposal:[],loading:false,loaded:false,query:"",date:"",shown:16};
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const pct=value=>Number.isFinite(Number(value))?(Number(value)*100).toLocaleString("it-IT",{maximumFractionDigits:1})+"%":"—";
 function read(){try{const rows=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(rows)?rows:[];}catch{return[];}}
@@ -56,7 +56,7 @@ async function load(force=false){
   const response=await fetch("./api/public/nba",{headers:{Accept:"application/json"},cache:force?"no-store":"default",signal:AbortSignal.timeout(35000)});
   const body=await response.json();if(!response.ok)throw new Error(body.detail||body.error||("HTTP "+response.status));
   if(!Array.isArray(body.games))throw new Error("Formato calendario NBA non valido");
-  state.games=body.games;state.updatedAt=body.updatedAt;render();if(state.proposal.length)buildProposal();
+  state.games=body.games;state.updatedAt=body.updatedAt;state.loaded=true;render();if(state.proposal.length)buildProposal();
  }catch(error){$("nbaBuilderList").innerHTML='<div class="empty-state">Calendario NBA non disponibile: '+esc(error.message)+'.</div>';$("nbaBuilderSummary").textContent="Nessun dato inventato: riprova quando la fonte ESPN sarà disponibile.";}
  finally{state.loading=false;}
 }
@@ -76,10 +76,9 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.querySelectorAll("[data-builder-sport]").forEach(button=>button.addEventListener("click",()=>{
   const selected=button.dataset.builderSport;
   document.querySelectorAll("[data-builder-sport]").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
-  $("footballBuilderView").hidden=selected!=="football";$("nbaBuilderView").hidden=selected!=="nba";
+  $("footballBuilderView").hidden=selected!=="football";$("nbaBuilderView").hidden=selected!=="nba";if(selected==="nba"&&!state.loaded)load();
  }));
  window.addEventListener("matchmind:picks-updated",render);
  window.addEventListener("storage",event=>{if(!event.key||event.key===KEY)render();});
- load();
 });
 })();
