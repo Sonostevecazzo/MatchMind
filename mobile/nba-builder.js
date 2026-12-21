@@ -1,7 +1,7 @@
 /* Shared, testable NBA bet-builder calculations. */
 (function(root){
   "use strict";
-  function calculate(rows,stake){
+  function localDate(value){\n    const date=new Date(value);\n    return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(date):"";\n  }\n  function calculate(rows,stake){
     const selections=Array.isArray(rows)?rows:[];
     const validStake=Number.isFinite(Number(stake))&&Number(stake)>=0.5&&Number(stake)<=100000?Number(stake):null;
     const probabilities=selections.map(x=>Number(x.probability));
@@ -26,7 +26,7 @@
       if(!game||game.status==="FT"||!game.id||!game.home||!game.away||!game.prediction)continue;
       const kickoff=Date.parse(game.start||"");
       if(!Number.isFinite(kickoff)||kickoff<now-6*60*60*1000)continue;
-      if(date&&String(game.start).slice(0,10)!==date)continue;
+      if(date&&localDate(game.start)!==date)continue;
       if(!date&&period!==null&&kickoff>now+period*86400000)continue;
       if(query&&!String(game.home+" "+game.away).toLowerCase().includes(query))continue;
       const id=String(game.id);if(seen.has(id))continue;seen.add(id);
@@ -34,7 +34,7 @@
       if(!Number.isFinite(home)||!Number.isFinite(away)||home<=0||away<=0||home>=1||away>=1)continue;
       const side=home>=away?"home":"away",probability=side==="home"?home:away;
       if(probability<threshold)continue;
-      candidates.push({id,eventId:id,home:String(game.home),away:String(game.away),homeAbbr:String(game.homeAbbr||""),awayAbbr:String(game.awayAbbr||""),start:String(game.start),date:String(game.start).slice(0,10),side,team:side==="home"?String(game.home):String(game.away),marketKey:"nbaMoneyline:"+side,probability,prob:probability,odds:null,reliable:Boolean(game.prediction.reliable),homeWin:home,awayWin:away,spread:Number(game.prediction.spread),total:Number(game.prediction.total),homePoints:Number(game.prediction.homePoints),awayPoints:Number(game.prediction.awayPoints)});
+      candidates.push({id,eventId:id,home:String(game.home),away:String(game.away),homeAbbr:String(game.homeAbbr||""),awayAbbr:String(game.awayAbbr||""),start:String(game.start),date:localDate(game.start),side,team:side==="home"?String(game.home):String(game.away),marketKey:"nbaMoneyline:"+side,probability,prob:probability,odds:null,reliable:Boolean(game.prediction.reliable),homeWin:home,awayWin:away,spread:Number(game.prediction.spread),total:Number(game.prediction.total),homePoints:Number(game.prediction.homePoints),awayPoints:Number(game.prediction.awayPoints)});
     }
     candidates.sort((a,b)=>b.probability-a.probability||Number(b.reliable)-Number(a.reliable)||a.start.localeCompare(b.start));
     const selections=candidates.slice(0,max);
