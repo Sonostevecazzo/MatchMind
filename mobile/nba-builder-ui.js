@@ -7,7 +7,8 @@ const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt
 const pct=value=>Number.isFinite(Number(value))?(Number(value)*100).toLocaleString("it-IT",{maximumFractionDigits:1})+"%":"—";
 function read(){try{const rows=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(rows)?rows:[];}catch{return[];}}
 function write(rows){localStorage.setItem(KEY,JSON.stringify(rows));window.dispatchEvent(new Event("matchmind:picks-updated"));}
-function localDate(value){const date=new Date(value);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(date):"";}\nfunction dateText(value){const date=new Date(value);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("it-IT",{weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}).format(date):"Orario da confermare";}
+function localDate(value){const date=new Date(value);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(date):"";}
+function dateText(value){const date=new Date(value);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("it-IT",{weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}).format(date):"Orario da confermare";}
 function currentPick(id){return read().find(x=>x&&x.sport==="nba"&&String(x.id||x.eventId)===String(id));}
 function togglePick(game,side){
  const all=read(),id=String(game.id),old=all.find(x=>x&&x.sport==="nba"&&String(x.id||x.eventId)===id);
