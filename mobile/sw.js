@@ -12,7 +12,7 @@ const CORE_SHELL=[
  './site.css','./mobile-readable.css','./matches-redesign.css',
  './site-core.js?v=20261118-prediction-only-1','./site-pages.js',
  './bets-engine.js?v=20261118-prediction-only-1','./ai-engine.js','./elo.js',
- './sisal-bridge.js','./bets.js?v=20261222-nba-builder-1',
+ './sisal-bridge.js','./bets.js?v=20261222-nba-builder-1','./nba-builder.js?v=20261222-nba-builder-1','./nba-builder-ui.js?v=20261222-nba-builder-1',
  './manifest.webmanifest','./icon.svg'
 ];
 self.addEventListener('install',event=>{
