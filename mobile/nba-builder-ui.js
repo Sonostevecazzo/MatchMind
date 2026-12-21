@@ -7,20 +7,20 @@ const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt
 const pct=value=>Number.isFinite(Number(value))?(Number(value)*100).toLocaleString("it-IT",{maximumFractionDigits:1})+"%":"—";
 function read(){try{const rows=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(rows)?rows:[];}catch{return[];}}
 function write(rows){localStorage.setItem(KEY,JSON.stringify(rows));window.dispatchEvent(new Event("matchmind:picks-updated"));}
-function dateText(value){const date=new Date(value);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("it-IT",{weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}).format(date):"Orario da confermare";}
+function localDate(value){const date=new Date(value);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(date):"";}\nfunction dateText(value){const date=new Date(value);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("it-IT",{weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}).format(date):"Orario da confermare";}
 function currentPick(id){return read().find(x=>x&&x.sport==="nba"&&String(x.id||x.eventId)===String(id));}
 function togglePick(game,side){
  const all=read(),id=String(game.id),old=all.find(x=>x&&x.sport==="nba"&&String(x.id||x.eventId)===id);
  if(old&&old.side===side){write(all.filter(x=>x!==old));return;}
  const probability=Number(side==="home"?game.prediction?.homeWin:game.prediction?.awayWin);
  if(!Number.isFinite(probability)||probability<=0||probability>=1)return;
- const pick={sport:"nba",competition:"nba",id,eventId:id,home:String(game.home),away:String(game.away),homeAbbr:String(game.homeAbbr||""),awayAbbr:String(game.awayAbbr||""),start:String(game.start),date:String(game.start).slice(0,10),side,team:side==="home"?String(game.home):String(game.away),marketKey:"nbaMoneyline:"+side,probability,prob:probability,odds:null,sampleEnough:game.prediction.reliable===true,historyCount:0,predictionMethod:"NBA Elo"};
+ const pick={sport:"nba",competition:"nba",id,eventId:id,home:String(game.home),away:String(game.away),homeAbbr:String(game.homeAbbr||""),awayAbbr:String(game.awayAbbr||""),start:String(game.start),date:localDate(game.start),side,team:side==="home"?String(game.home):String(game.away),marketKey:"nbaMoneyline:"+side,probability,prob:probability,odds:null,sampleEnough:game.prediction.reliable===true,historyCount:0,predictionMethod:"NBA Elo"};
  const retained=all.filter(x=>!(x&&x.sport==="nba"&&String(x.id||x.eventId)===id));retained.push(pick);write(retained);
 }
 function render(){
  const list=$("nbaBuilderList");if(!list)return;
  const now=Date.now(),q=state.query.toLowerCase();
- const rows=state.games.filter(g=>g&&g.status!=="FT"&&Date.parse(g.start)>=now-6*60*60*1000&&(!q||String(g.home+" "+g.away).toLowerCase().includes(q))&&(!state.date||String(g.start).slice(0,10)===state.date));
+ const rows=state.games.filter(g=>g&&g.status!=="FT"&&Date.parse(g.start)>=now-6*60*60*1000&&(!q||String(g.home+" "+g.away).toLowerCase().includes(q))&&(!state.date||localDate(g.start)===state.date));
  $("nbaBuilderSummary").textContent=rows.length+" partite disponibili · fonte ESPN · aggiornamento "+(state.updatedAt?dateText(state.updatedAt):"non disponibile");
  list.innerHTML=rows.length?rows.slice(0,state.shown).map(game=>{
   const pick=currentPick(game.id),p=game.prediction||{},selected=pick?.side;
