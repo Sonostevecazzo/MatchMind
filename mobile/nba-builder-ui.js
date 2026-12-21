@@ -14,7 +14,7 @@ function togglePick(game,side){
  if(old&&old.side===side){write(all.filter(x=>x!==old));return;}
  const probability=Number(side==="home"?game.prediction?.homeWin:game.prediction?.awayWin);
  if(!Number.isFinite(probability)||probability<=0||probability>=1)return;
- const pick={sport:"nba",competition:"nba",id,eventId:id,home:String(game.home),away:String(game.away),homeAbbr:String(game.homeAbbr||""),awayAbbr:String(game.awayAbbr||""),start:String(game.start),date:String(game.start).slice(0,10),side,team:side==="home"?String(game.home):String(game.away),marketKey:"nbaMoneyline:"+side,probability,prob,odds:null,sampleEnough:game.prediction.reliable===true,historyCount:0,predictionMethod:"NBA Elo"};
+ const pick={sport:"nba",competition:"nba",id,eventId:id,home:String(game.home),away:String(game.away),homeAbbr:String(game.homeAbbr||""),awayAbbr:String(game.awayAbbr||""),start:String(game.start),date:String(game.start).slice(0,10),side,team:side==="home"?String(game.home):String(game.away),marketKey:"nbaMoneyline:"+side,probability,prob:probability,odds:null,sampleEnough:game.prediction.reliable===true,historyCount:0,predictionMethod:"NBA Elo"};
  const retained=all.filter(x=>!(x&&x.sport==="nba"&&String(x.id||x.eventId)===id));retained.push(pick);write(retained);
 }
 function render(){
