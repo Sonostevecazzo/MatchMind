@@ -25,3 +25,11 @@ test("NBA archive ticket validates stake and stores sport and market identity",(
  assert.equal(ticket.sport,"nba");assert.equal(ticket.selections[0].eventId,"game-1");assert.equal(ticket.selections[0].status,"Da giocare");
  assert.throws(()=>builder.toArchiveTicket([{probability:null}],5),/non valida/);
 });
+
+test("NBA fixture filters and saved dates use the Europe/Rome calendar day",()=>{
+ const now=Date.parse("2026-12-23T12:00:00Z");
+ const games=[{id:"rome-day",home:"Los Angeles Lakers",away:"Phoenix Suns",start:"2026-12-23T23:30:00Z",status:"NS",prediction:{homeWin:.62,awayWin:.38,reliable:true}}];
+ const result=builder.buildProposal(games,{now,minProbability:.55,maxSelections:3,periodDays:"all",date:"2026-12-24"});
+ assert.equal(result.selections.length,1);
+ assert.equal(result.selections[0].date,"2026-12-24");
+});
