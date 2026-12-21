@@ -24,7 +24,11 @@ readme=(ROOT/"README.md").read_text(encoding="utf-8")
 bets_html=(ROOT/"bets.html").read_text(encoding="utf-8")
 assert "nba-builder-ui.js" in bets_html and "nba-builder.js" in bets_html
 assert 'data-builder-sport="nba"' in bets_html and 'id="nbaBuilderView"' in bets_html
-assert "return footballRows.concat(nbaRows);" in bets, "NBA and football must render in the same shared slip"\nassert "const rows=selectedRows();" in bets and "count.textContent=String(rows.length)" in bets, "Shared slip count must include football and NBA"\nassert "localStorage.setItem(KEY,JSON.stringify(rows))" in (ROOT/"nba-builder-ui.js").read_text(encoding="utf-8"), "NBA builder must persist in the existing shared selections store"\nassert "Trasferimento NBA non disponibile" in bets, "NBA must not be sent to the football-only Sisal bridge"\nassert "matchmind-pwa-v161-nba-builder" in sw and "./nba-builder-ui.js?v=20261222-nba-builder-1" in sw, "PWA cache must include the NBA builder assets"
+assert "return footballRows.concat(nbaRows);" in bets, "NBA and football must render in the same shared slip"
+assert "const rows=selectedRows();" in bets and "count.textContent=String(rows.length)" in bets, "Shared slip count must include football and NBA"
+assert "localStorage.setItem(KEY,JSON.stringify(rows))" in (ROOT/"nba-builder-ui.js").read_text(encoding="utf-8"), "NBA builder must persist in the existing shared selections store"
+assert "Trasferimento NBA non disponibile" in bets, "NBA must not be sent to the football-only Sisal bridge"
+assert "matchmind-pwa-v161-nba-builder" in sw and "./nba-builder-ui.js?v=20261222-nba-builder-1" in sw, "PWA cache must include the NBA builder assets"
 assert bets.count("data-duplicate-ticket=") == 2, "Both open and archived tickets must expose duplication"
 assert "function duplicateTicket(ticket)" in bets and 'status:"Da giocare",result:null' in bets
 assert 'const MATCHMIND_URL = "https://matchmind-3te.pages.dev/bets.html"' in sisal, "Sisal overlay must link to the main MatchMind app"
