@@ -12,13 +12,20 @@ for name in required:
     assert '<html lang="it">' in html, f"{name} must declare Italian"
 for name in ["site-core.js","sports-switch.js","bets.js","bets-engine.js","nba-builder.js","nba-builder-ui.js","ai-engine.js","elo.js","live.js","site-pages.js","sisal-bridge.js","sw.js"]:
     subprocess.run(["node","--check",str(ROOT/name)],check=True)
+subprocess.run(["node","--check",str(ROOT/"nba-engine.mjs")],check=True)
+nba_api=(ROOT/"functions"/"api"/"public"/"nba.js").read_text(encoding="utf-8")
+subprocess.run(["node","--input-type=module","--check"],input=nba_api,text=True,check=True)
 subprocess.run(["node","--check",str(ROOT/"scripts"/"sisal-matchmind.user.js")],check=True)
 bets=(ROOT/"bets.js").read_text(encoding="utf-8")
 sisal=(ROOT/"scripts"/"sisal-matchmind.user.js").read_text(encoding="utf-8")
 settings=(ROOT/"settings.html").read_text(encoding="utf-8")
 pages=(ROOT/"site-pages.js").read_text(encoding="utf-8")
 readme=(ROOT/"README.md").read_text(encoding="utf-8")
-assert bets.count('data-duplicate-ticket=') == 2, "Both open and archived tickets must expose duplication"
+bets_html=(ROOT/"bets.html").read_text(encoding="utf-8")
+assert "nba-builder-ui.js" in bets_html and "nba-builder.js" in bets_html
+assert 'data-builder-sport="nba"' in bets_html and 'id="nbaBuilderView"' in bets_html
+assert "return footballRows.concat(nbaRows);" in bets, "NBA and football must render in the same shared slip"
+assert bets.count("data-duplicate-ticket=") == 2, "Both open and archived tickets must expose duplication"
 assert "function duplicateTicket(ticket)" in bets and 'status:"Da giocare",result:null' in bets
 assert 'const MATCHMIND_URL = "https://matchmind-3te.pages.dev/bets.html"' in sisal, "Sisal overlay must link to the main MatchMind app"
 assert "// @version      3.6.5" in sisal and 'const MM_SCRIPT_VERSION = "3.6.5"' in sisal, "Sisal userscript release metadata must match"
