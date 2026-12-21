@@ -10,7 +10,7 @@ for name in required:
     assert path.is_file(), f"Missing screen: {name}"
     html=path.read_text(encoding="utf-8")
     assert '<html lang="it">' in html, f"{name} must declare Italian"
-for name in ["site-core.js","sports-switch.js","bets.js","bets-engine.js","ai-engine.js","elo.js","live.js","site-pages.js","sisal-bridge.js","sw.js"]:
+for name in ["site-core.js","sports-switch.js","bets.js","bets-engine.js","nba-builder.js","nba-builder-ui.js","ai-engine.js","elo.js","live.js","site-pages.js","sisal-bridge.js","sw.js"]:
     subprocess.run(["node","--check",str(ROOT/name)],check=True)
 subprocess.run(["node","--check",str(ROOT/"scripts"/"sisal-matchmind.user.js")],check=True)
 bets=(ROOT/"bets.js").read_text(encoding="utf-8")
