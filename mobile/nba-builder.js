@@ -1,7 +1,11 @@
 /* Shared, testable NBA bet-builder calculations. */
 (function(root){
   "use strict";
-  function localDate(value){\n    const date=new Date(value);\n    return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(date):"";\n  }\n  function calculate(rows,stake){
+  function localDate(value){
+    const date=new Date(value);
+    return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(date):"";
+  }
+  function calculate(rows,stake){
     const selections=Array.isArray(rows)?rows:[];
     const validStake=Number.isFinite(Number(stake))&&Number(stake)>=0.5&&Number(stake)<=100000?Number(stake):null;
     const probabilities=selections.map(x=>Number(x.probability));
