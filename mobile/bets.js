@@ -183,7 +183,7 @@ function selectedRows(){
   const odds=Number.isFinite(Number(p.odds))&&Number(p.odds)>1&&Number(p.odds)<=1000?Number(p.odds):null;
   return{match,marketKey,marketLabel:label,probability,forecast:null,odds,bookmaker:p.bookmaker||null,sport:"nba",removeKey:"nba|"+id,nbaPickId:id,sampleEnough:p.sampleEnough===true,historyCount:Number(p.historyCount)||0,predictionMethod:p.predictionMethod||"NBA Elo"};
  }).filter(Boolean);
- return footballRows;
+ return footballRows.concat(nbaRows);
 }
 function updateSlipCalculations(){
  const rows=selectedRows();if(!rows.length)return;
@@ -258,8 +258,8 @@ function updateSisalTransfer(rows=[]){
 function renderSlip(){
  const target=$("manualSlipSummary"),rows=selectedRows();
  const count=$("betWorkspacePickCount"),saveButton=$("saveManualSlip");
- if(count)count.textContent=String(picks.length);
- if(saveButton)saveButton.disabled=picks.length===0;
+ if(count)count.textContent=String(rows.length);
+ if(saveButton)saveButton.disabled=rows.length===0;
  updateSisalTransfer(rows);
  if(!rows.length){target.innerHTML='<div class="empty-state">La schedina è vuota. Aggiungi una previsione dal costruttore della competizione selezionata.</div>';slipExpanded=false;return;}
  const hasAllProbabilities=rows.every(x=>Number.isFinite(x.probability)&&x.probability>0&&x.probability<1);
