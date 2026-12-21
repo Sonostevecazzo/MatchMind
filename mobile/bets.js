@@ -242,7 +242,11 @@ function updateSisalTransfer(rows=[]){
  })).filter(row=>row.match&&row.predictions.length);
  if(!transferRows.length){
   link.removeAttribute("href");link.setAttribute("aria-disabled","true");
-  link.textContent="Aggiungi selezioni";status.textContent="Il trasferimento si attiva dopo aver aggiunto una previsione alla schedina.";
+  const hasNba=(Array.isArray(rows)?rows:[]).some(row=>row&&row.sport==="nba");
+  link.textContent=hasNba?"Trasferimento NBA non disponibile":"Aggiungi selezioni";
+  status.textContent=hasNba
+   ?"Le selezioni NBA sono conservate nella schedina MatchMind. Il collegamento Sisal attuale supporta soltanto il calcio."
+   :"Il trasferimento si attiva dopo aver aggiunto una previsione calcistica alla schedina.";
   return;
  }
  const result=bridge.createUrl(transferRows);
@@ -253,7 +257,7 @@ function updateSisalTransfer(rows=[]){
  }
  link.href=result.url;link.removeAttribute("aria-disabled");link.removeAttribute("tabindex");
  link.textContent="Trasferisci "+result.payload.items.length+" selezioni su Sisal";
- status.textContent="Trasferimento limitato alle selezioni salvate della competizione corrente. Nessun calendario aggiuntivo viene caricato.";
+ status.textContent="Trasferite "+result.payload.items.length+" selezioni calcistiche. Le eventuali selezioni NBA restano nella schedina MatchMind e non vengono inviate a Sisal.";
 }
 function renderSlip(){
  const target=$("manualSlipSummary"),rows=selectedRows();
