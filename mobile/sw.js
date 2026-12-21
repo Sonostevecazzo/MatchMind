@@ -1,10 +1,10 @@
-const CACHE='matchmind-pwa-v160-prediction-only';
+const CACHE='matchmind-pwa-v161-nba-builder';
 const APP_SHELL=[
  './','./index.html','./matches.html','./bets.html',
  './site.css','./mobile-readable.css','./matches-redesign.css',
  './site-core.js?v=20261118-prediction-only-1','./site-pages.js','./elo.js',
  './ai-engine.js','./bets-engine.js?v=20261118-prediction-only-1',
- './sisal-bridge.js','./bets.js?v=20261118-prediction-only-1',
+ './sisal-bridge.js','./bets.js?v=20261222-nba-builder-1','./nba-builder.js','./nba-builder-ui.js',
  './manifest.webmanifest','./icon.svg','./brand-full.svg'
 ];
 const CORE_SHELL=[
