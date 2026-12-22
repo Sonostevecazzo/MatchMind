@@ -13,7 +13,7 @@ export function currentSeasonStart(now=new Date()){return now.getUTCMonth()>=8?n
 export function buildNbaModel(games,{k=20,homeAdv=70,carryOver=.75}={}) {
   const elo=new Map(),pts=new Map(),getElo=t=>elo.has(t)?elo.get(t):1500,getPts=t=>{if(!pts.has(t))pts.set(t,{for:0,against:0,games:0,w:0,l:0});return pts.get(t);};
   let lastSeasonKey=null,leagueTotal=0,leagueGames=0;
-  const finished=(games||[]).filter(g=>g.status==="FT"&&Number.isFinite(g.hp)&&Number.isFinite(g.ap)).slice().sort((a,b)=>a.start.localeCompare(b.start));
+  const finished=(games||[]).filter(g=>g.status==="FT"&&Number.isFinite(g.hp)&&Number.isFinite(g.ap)&&(g.seasonType==null||Number(g.seasonType)!==1)).slice().sort((a,b)=>a.start.localeCompare(b.start));
   for(const g of finished){
     const d=new Date(g.start),seasonKey=d.getUTCMonth()>=8?d.getUTCFullYear():d.getUTCFullYear()-1;
     if(lastSeasonKey!==null&&seasonKey!==lastSeasonKey){for(const [team,rating] of elo)elo.set(team,1500+(rating-1500)*carryOver);pts.clear();leagueTotal=0;leagueGames=0;}
