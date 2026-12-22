@@ -7,6 +7,8 @@
 // @match        https://www.sisal.it/scommesse-matchpoint*
 // @match        https://scommesse.sisal.it/*
 // @match        https://sisal.it/scommesse*
+// @updateURL    https://raw.githubusercontent.com/Sonostevecazzo/MatchMind/main/mobile/scripts/sisal-matchmind.user.js
+// @downloadURL  https://raw.githubusercontent.com/Sonostevecazzo/MatchMind/main/mobile/scripts/sisal-matchmind.user.js
 // @grant        GM_addStyle
 // @run-at       document-idle
 // ==/UserScript==
