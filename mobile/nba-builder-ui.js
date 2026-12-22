@@ -22,7 +22,7 @@ function togglePick(game,side){
 function render(){
  const list=$("nbaBuilderList");if(!list)return;
  const now=Date.now(),q=state.query.toLowerCase();
- const rows=state.games.filter(g=>g&&g.status==="NS"&&Number.isFinite(Date.parse(g.start))&&Date.parse(g.start)>=now-6*60*60*1000&&(!q||String(g.home+" "+g.away).toLowerCase().includes(q))&&(!state.date||localDate(g.start)===state.date));
+ const rows=state.games.filter(g=>g&&g.status==="NS"&&Number.isFinite(Date.parse(g.start))&&Date.parse(g.start)>now&&(!q||String(g.home+" "+g.away).toLowerCase().includes(q))&&(!state.date||localDate(g.start)===state.date));
  $("nbaBuilderSummary").textContent=rows.length+" partite disponibili · fonte ESPN · aggiornamento "+(state.updatedAt?dateText(state.updatedAt):"non disponibile");
  list.innerHTML=rows.length?rows.slice(0,state.shown).map(game=>{
   const pick=currentPick(game.id),p=game.prediction||{},selected=pick?.side;
