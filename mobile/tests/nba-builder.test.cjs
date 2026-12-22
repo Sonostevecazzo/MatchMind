@@ -17,6 +17,7 @@ test("NBA proposal filters finished games, period and probability and never inve
   {id:"c",home:"Denver Nuggets",away:"Phoenix Suns",start:"2027-01-20T02:00:00Z",status:"NS",prediction:{homeWin:.72,awayWin:.28,reliable:false}},
   {id:"d",home:"Miami Heat",away:"Chicago Bulls",start:"2026-12-21T01:00:00Z",status:"FT",prediction:{homeWin:.7,awayWin:.3,reliable:true}}
  ];
+ games.push({id:"live",home:"Los Angeles Lakers",away:"Golden State Warriors",start:"2026-12-22T13:00:00Z",status:"LIVE",prediction:{homeWin:.88,awayWin:.12,reliable:true}});
  const result=builder.buildProposal(games,{now,minProbability:.55,maxSelections:5,periodDays:7});
  assert.deepEqual(result.selections.map(x=>x.id),["a","b"]);assert.equal(result.selections[1].side,"away");assert.ok(result.selections.every(x=>x.odds===null));
 });
@@ -32,4 +33,12 @@ test("NBA fixture filters and saved dates use the Europe/Rome calendar day",()=>
  const result=builder.buildProposal(games,{now,minProbability:.55,maxSelections:3,periodDays:"all",date:"2026-12-24"});
  assert.equal(result.selections.length,1);
  assert.equal(result.selections[0].date,"2026-12-24");
+});
+
+test("NBA settlement rejects missing scores instead of treating null as zero",()=>{
+ assert.equal(builder.settleResult({status:"FT",hp:null,ap:null},"home"),null);
+ assert.equal(builder.settleResult({status:"LIVE",hp:80,ap:75},"home"),null);
+ assert.equal(builder.settleResult({status:"FT",hp:"101",ap:"99"},"home").status,"Vinta");
+ assert.equal(builder.settleResult({status:"FT",hp:98,ap:103},"home").status,"Persa");
+ assert.equal(builder.settleResult({status:"FT",hp:100,ap:100},"home").status,"Conclusa");
 });
