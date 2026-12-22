@@ -5,24 +5,19 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const script = fs.readFileSync(path.join(root, "scripts/sisal-matchmind.user.js"), "utf8");
-const bridge = fs.readFileSync(path.join(root, "sisal-bridge.js"), "utf8");
 
-test("restored Lovable script contains the built-in Sisal market-analysis engine", () => {
+test("Sisal userscript is a lightweight probability and color highlighter", () => {
+  assert.match(script, /@version\s+4\.0\.0/);
   assert.match(script, /function calculateMatchMindForecast\(/);
-  assert.match(script, /function evaluateMarketSelection\(/);
   assert.match(script, /function resolveOddsButton\(btn\)/);
-  assert.match(script, /STANDARD_MARKETS/);
+  assert.match(script, /function scan\(\)/);
+  assert.match(script, /mm-sisal-green/);
+  assert.match(script, /mm-sisal-blue/);
+  assert.match(script, /mm-sisal-red/);
+  assert.match(script, /mm-sisal-selected/);
 });
 
-test("the script reads the active Sisal page and MatchMind transfer queue", () => {
-  assert.match(script, /function scanPage\(\)/);
-  assert.match(script, /function captureIncomingPlays\(\)/);
-  assert.match(script, /function autoPlayQueue\(/);
-  assert.match(script, /incoming\.v === 3/);
-  assert.match(bridge, /#mmplay=/);
-});
-
-test("the script does not submit or confirm a wager", () => {
+test("Sisal userscript does not manage or submit bets", () => {
+  assert.doesNotMatch(script, /autoPlayQueue|sendToMatchMind|captureIncomingPlays|mm-play-queue/);
   assert.doesNotMatch(script, /placeBet|submitBet|confirmBet|autoAddIndexes/i);
-  assert.match(script, /function autoPlayQueue\(/);
 });
