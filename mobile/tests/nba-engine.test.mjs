@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {buildNbaModel,currentSeasonStart,normalizeNbaEvent,predictNba,seasonMonths} from "../nba-engine.mjs";
+import {buildNbaModel,currentSeasonStart,isRegularSeasonGame,normalizeNbaEvent,predictNba,seasonMonths} from "../nba-engine.mjs";
 test("NBA season helper uses October-to-June boundaries",()=>{
  assert.equal(currentSeasonStart(new Date("2026-12-22T12:00:00Z")),2026);
  assert.equal(currentSeasonStart(new Date("2026-04-10T12:00:00Z")),2025);
@@ -25,4 +25,16 @@ test("NBA Elo history excludes preseason games",()=>{
  assert.equal(model.sample,1);
  assert.equal(model.pts.get("Boston Celtics").games,1);
  assert.equal(model.pts.get("Boston Celtics").for,105);
+});
+
+test("ESPN postponed and unknown non-pre statuses are not marked as upcoming",()=>{
+ const event={id:"postponed-1",date:"2026-12-23T00:30:00Z",season:{type:2},competitions:[{status:{type:{state:"post",completed:false,name:"STATUS_POSTPONED"}},competitors:[{homeAway:"home",team:{displayName:"Boston Celtics",abbreviation:"BOS"},score:"0"},{homeAway:"away",team:{displayName:"New York Knicks",abbreviation:"NYK"},score:"0"}]}]};
+ assert.equal(normalizeNbaEvent(event).status,"POSTPONED");
+ const unknown={...event,id:"unknown-1",competitions:[{...event.competitions[0],status:{type:{state:"post",completed:false,name:"STATUS_SUSPENDED"}}}]};
+ assert.equal(normalizeNbaEvent(unknown).status,"UNKNOWN");
+});
+test("NBA regular-season gate excludes preseason fixtures",()=>{
+ assert.equal(isRegularSeasonGame({seasonType:1}),false);
+ assert.equal(isRegularSeasonGame({seasonType:2}),true);
+ assert.equal(isRegularSeasonGame({seasonType:null}),true);
 });
