@@ -33,7 +33,7 @@ nba_ui=(ROOT/"nba-builder-ui.js").read_text(encoding="utf-8")
 nba_builder=(ROOT/"nba-builder.js").read_text(encoding="utf-8")
 assert 'localStorage.setItem(KEY,JSON.stringify(rows))' in nba_ui, "NBA builder must persist in the existing shared selections store"
 assert 'timeZone:"Europe/Rome"' in nba_ui and 'timeZone:"Europe/Rome"' in nba_builder, "NBA date labels and proposals must use Europe/Rome"
-assert 'game.status==="NS"' in nba_builder and 'g.status==="NS"' in nba_ui, "Only pre-game NBA fixtures may be selected"
+assert 'game.status!=="NS"' in nba_builder and 'g.status==="NS"' in nba_ui, "Only pre-game NBA fixtures may be selected"
 assert "function settleResult(game,side)" in nba_builder and "settleResult(game,selection.side)" in bets, "NBA archive must validate scores before settling"
 assert "Trasferimento NBA non disponibile" in bets, "NBA must not be sent to the football-only Sisal bridge"
 assert "matchmind-pwa-v162-nba-builder-fix" in sw and "./nba-builder-ui.js?v=20261222-nba-builder-2" in sw, "PWA cache must include the current NBA builder assets"
