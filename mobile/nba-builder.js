@@ -29,7 +29,7 @@
     for(const game of Array.isArray(games)?games:[]){
       if(!game||game.status!=="NS"||!game.id||!game.home||!game.away||!game.prediction)continue;
       const kickoff=Date.parse(game.start||"");
-      if(!Number.isFinite(kickoff)||kickoff<now-6*60*60*1000)continue;
+      if(!Number.isFinite(kickoff)||kickoff<=now)continue;
       if(date&&localDate(game.start)!==date)continue;
       if(!date&&period!==null&&kickoff>now+period*86400000)continue;
       if(query&&!String(game.home+" "+game.away).toLowerCase().includes(query))continue;
