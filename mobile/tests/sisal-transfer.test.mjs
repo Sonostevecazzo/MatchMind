@@ -101,10 +101,9 @@ test("Sisal highlighter is read-only and does not create legacy widgets or submi
   assert.match(script, /btn\.appendChild\(tag\)/);
 });
 
-test("NBA selections remain excluded from the football-only Sisal bridge", () => {
-  assert.match(bets, /row\.sport!=="nba"/);
-  assert.match(bets, /Trasferimento NBA non disponibile/);
+test("Sisal bridge accepts football handoffs only and excludes NBA events", () => {
   assert.match(bridge, /if \(row && row\.sport === "nba"\) return/);
+  assert.match(bridge, /const sport = "football"/);
   assert.match(bridge, /base \+ "#mmplay=" \+ encoded/);
-  assert.match(betsHtml, /id="nbaBuilderView"/);
+  assert.doesNotMatch(bridge, /nbaMoneyline/);
 });
