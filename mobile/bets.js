@@ -183,7 +183,7 @@ function selectedRows(){
   const odds=Number.isFinite(Number(p.odds))&&Number(p.odds)>1&&Number(p.odds)<=1000?Number(p.odds):null;
   return{match,marketKey,marketLabel:label,probability,forecast:null,odds,bookmaker:p.bookmaker||null,sport:"nba",removeKey:"nba|"+id,nbaPickId:id,sampleEnough:p.sampleEnough===true,historyCount:Number(p.historyCount)||0,predictionMethod:p.predictionMethod||"NBA Elo"};
  }).filter(Boolean);
- return footballRows;
+ return footballRows.concat(nbaRows);
 }
 function updateSlipCalculations(){
  const rows=selectedRows();if(!rows.length)return;
@@ -242,7 +242,11 @@ function updateSisalTransfer(rows=[]){
  })).filter(row=>row.match&&row.predictions.length);
  if(!transferRows.length){
   link.removeAttribute("href");link.setAttribute("aria-disabled","true");
-  link.textContent="Aggiungi selezioni";status.textContent="Il trasferimento si attiva dopo aver aggiunto una previsione alla schedina.";
+  const hasNba=(Array.isArray(rows)?rows:[]).some(row=>row&&row.sport==="nba");
+  link.textContent=hasNba?"Trasferimento NBA non disponibile":"Aggiungi selezioni";
+  status.textContent=hasNba
+   ?"Le selezioni NBA sono conservate nella schedina MatchMind. Il collegamento Sisal attuale supporta soltanto il calcio."
+   :"Il trasferimento si attiva dopo aver aggiunto una previsione calcistica alla schedina.";
   return;
  }
  const result=bridge.createUrl(transferRows);
@@ -253,13 +257,13 @@ function updateSisalTransfer(rows=[]){
  }
  link.href=result.url;link.removeAttribute("aria-disabled");link.removeAttribute("tabindex");
  link.textContent="Trasferisci "+result.payload.items.length+" selezioni su Sisal";
- status.textContent="Trasferimento limitato alle selezioni salvate della competizione corrente. Nessun calendario aggiuntivo viene caricato.";
+ status.textContent="Trasferite "+result.payload.items.length+" selezioni calcistiche. Le eventuali selezioni NBA restano nella schedina MatchMind e non vengono inviate a Sisal.";
 }
 function renderSlip(){
  const target=$("manualSlipSummary"),rows=selectedRows();
  const count=$("betWorkspacePickCount"),saveButton=$("saveManualSlip");
- if(count)count.textContent=String(picks.length);
- if(saveButton)saveButton.disabled=picks.length===0;
+ if(count)count.textContent=String(rows.length);
+ if(saveButton)saveButton.disabled=rows.length===0;
  updateSisalTransfer(rows);
  if(!rows.length){target.innerHTML='<div class="empty-state">La schedina è vuota. Aggiungi una previsione dal costruttore della competizione selezionata.</div>';slipExpanded=false;return;}
  const hasAllProbabilities=rows.every(x=>Number.isFinite(x.probability)&&x.probability>0&&x.probability<1);
@@ -336,7 +340,9 @@ function terminalStatus(status){return ["Vinta","Persa","Conclusa"].includes(sta
 function ticketTransferUrl(ticket){
  const bridge=window.MatchMindSisalBridge;
  if(!bridge||!ticket||!Array.isArray(ticket.selections))return null;
- const rows=ticket.selections.map(s=>({
+ const transferable=ticket.selections.filter(s=>s&&s.sport!=="nba"&&s.competition!=="nba");
+ if(!transferable.length)return null;
+ const rows=transferable.map(s=>({
   match:{home:s.home,away:s.away,date:s.date,competition:s.competition||"serie-a",id:s.eventId||""},
   sport:s.sport==="nba"?"nba":"football",marketKey:s.marketKey,marketLabel:s.market||s.marketKey,
   probability:Number(s.probability),sampleEnough:s.sampleEnough===true,historyCount:Number(s.historyCount)||0,
@@ -856,12 +862,13 @@ async function updateArchive(){
    if(selection.sport==="nba"||selection.competition==="nba"){
     const game=nbaGames.find(item=>String(item.id)===String(selection.eventId||selection.id||""));
     if(!game)return selection;
-    const homeScore=Number(game.hp),awayScore=Number(game.ap),finished=["FT","FINAL","STATUS_FINAL"].includes(String(game.status||"").toUpperCase());
-    if(finished&&Number.isFinite(homeScore)&&Number.isFinite(awayScore)){
-     const won=selection.side==="home"?homeScore>awayScore:selection.side==="away"?awayScore>homeScore:null;
-     return {...selection,result:homeScore+"–"+awayScore,status:won===null?"Conclusa":won?"Vinta":"Persa",settledAt:new Date().toISOString()};
+    const gameStatus=String(game.status||"").toUpperCase();
+    if(["FT","FINAL","STATUS_FINAL"].includes(gameStatus)){
+     const settlement=window.MMNbaBuilder?.settleResult(game,selection.side);
+     if(settlement)return {...selection,...settlement,settledAt:new Date().toISOString()};
+     return {...selection,status:"Risultato da confermare",result:null};
     }
-    if(String(game.status||"").toUpperCase()==="LIVE")return {...selection,status:"In corso",result:(Number.isFinite(homeScore)?homeScore:"—")+"–"+(Number.isFinite(awayScore)?awayScore:"—")};
+    if(gameStatus==="LIVE"){const homeScore=game.hp!=null&&game.hp!==""&&Number.isFinite(Number(game.hp))?Number(game.hp):"—",awayScore=game.ap!=null&&game.ap!==""&&Number.isFinite(Number(game.ap))?Number(game.ap):"—";return {...selection,status:"In corso",result:homeScore+"–"+awayScore};}
     return terminalStatus(selection.status)?selection:{...selection,status:"Da giocare",result:null};
    }
    const match=all.find(item=>(item.competition||"serie-a")===(selection.competition||"serie-a")&&item.date===selection.date&&norm(item.home)===norm(selection.home)&&norm(item.away)===norm(selection.away));
@@ -1092,7 +1099,7 @@ function initEvents(){
  ["slipArchive","openTickets"].forEach(id=>$(id)?.addEventListener("click",event=>{
   const editBtn=event.target.closest("[data-edit-ticket]");if(editBtn){const ticket=archive.find(x=>x.id===editBtn.dataset.editTicket);if(ticket)startEditTicket(ticket);return;}
   const duplicateBtn=event.target.closest("[data-duplicate-ticket]");if(duplicateBtn){const ticket=archive.find(x=>x.id===duplicateBtn.dataset.duplicateTicket);if(ticket)duplicateTicket(ticket);return;}
-  const transferBtn=event.target.closest("[data-transfer-ticket]");if(transferBtn){const ticket=archive.find(x=>x.id===transferBtn.dataset.transferTicket);const result=ticket&&ticketTransferUrl(ticket);if(result&&result.url){window.open(result.url,"_blank","noopener");$("archiveStatus").textContent="Dati inviati allo script Sisal. Verifica gli eventi e le quote prima di confermare.";}else $("archiveStatus").textContent="Trasferimento non disponibile: controlla i mercati della schedina.";return;}
+  const transferBtn=event.target.closest("[data-transfer-ticket]");if(transferBtn){const ticket=archive.find(x=>x.id===transferBtn.dataset.transferTicket);const hasNba=Boolean(ticket&&(ticket.selections||[]).some(s=>s&&(s.sport==="nba"||s.competition==="nba")));const hasFootball=Boolean(ticket&&(ticket.selections||[]).some(s=>s&&s.sport!=="nba"&&s.competition!=="nba"));const result=ticket&&ticketTransferUrl(ticket);if(result&&result.url){window.open(result.url,"_blank","noopener");$("archiveStatus").textContent=hasNba?"Trasferite soltanto le selezioni calcistiche. Le selezioni NBA restano nella schedina MatchMind. Verifica eventi e quote su Sisal.":"Dati inviati allo script Sisal. Verifica gli eventi e le quote prima di confermare.";}else $("archiveStatus").textContent=hasNba&&!hasFootball?"Trasferimento NBA non disponibile: il bridge Sisal attuale supporta soltanto il calcio.":"Trasferimento non disponibile: controlla i mercati della schedina.";return;}
   const del=event.target.closest("[data-delete]");if(del){archive=archive.filter(x=>x.id!==del.dataset.delete);save(ARCHIVE_KEY,archive);renderOpenTickets();renderArchive();return;}
   const shared=event.target.closest("[data-share]");if(shared){const ticket=archive.find(x=>x.id===shared.dataset.share);if(ticket)shareTicket(ticket);return;}
   const winBtn=event.target.closest("[data-settle-win]");if(winBtn){

@@ -5,7 +5,7 @@
 <meta name="description" content="MatchMind · Analisi statistica e costruttore schedine">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./mobile-readable.css?v=20261113-compact-nav-1">
 <title>MatchMind · Previsioni</title>
-<script defer src="./bets-engine.js?v=20261118-prediction-only-1"></script><script defer src="./site-core.js?v=20261118-prediction-only-1"></script><script defer src="./ai-engine.js"></script><script defer src="./elo.js"></script><script defer src="./sisal-bridge.js"></script><script defer src="./bets.js?v=20261118-prediction-only-1"></script>
+<script defer src="./bets-engine.js?v=20261118-prediction-only-1"></script><script defer src="./site-core.js?v=20261118-prediction-only-1"></script><script defer src="./ai-engine.js"></script><script defer src="./elo.js"></script><script defer src="./sisal-bridge.js"></script><script defer src="./nba-builder.js?v=20261222-nba-builder-2"></script><script defer src="./nba-builder-ui.js?v=20261222-nba-builder-2"></script><script defer src="./bets.js?v=20261222-nba-builder-2"></script>
 </head>
 <body data-page="bets" data-title="Previsioni" data-subtitle="Previsioni calcistiche e costruttore per le partite future.">
 <div id="siteHeader"></div>
@@ -18,6 +18,7 @@
    <button type="button" class="bet-workspace-tab" id="betWorkspaceSlipButton" role="tab" aria-selected="false" aria-controls="betWorkspaceSlip" data-bet-workspace-tab="slip">La tua schedina <span id="betWorkspacePickCount">0</span></button>
   </div>
   <section id="betWorkspaceBuilder" class="bet-workspace-panel" role="tabpanel" aria-labelledby="betWorkspaceBuilderButton">
+  <div class="builder-sport-switch" role="group" aria-label="Sport del costruttore"><button type="button" class="builder-sport-button active" data-builder-sport="football" aria-pressed="true">⚽ Calcio</button><button type="button" class="builder-sport-button" data-builder-sport="nba" aria-pressed="false">🏀 NBA</button></div>
   <div id="footballBuilderView">
  <section class="section panel panel-pad" id="automaticBuilder">
   <div class="section-head"><div><div class="eyebrow">ANALISI AUTOMATICA</div><h2>Costruttore probabilistico</h2><p>Genera e confronta combinazioni orientate alle quote e ai modelli Poisson/Elo. Seleziona la strategia tra massima probabilità o massimo valore (+EV), con spiegazione analitica per ciascuna scelta.</p></div></div>
@@ -52,12 +53,31 @@
  
 
  </div>
+ <section id="nbaBuilderView" class="section panel panel-pad nba-builder-panel" hidden>
+  <div class="section-head"><div><div class="eyebrow">NBA · ANALISI E COSTRUTTORE</div><h2>Costruttore probabilistico NBA</h2><p>Calendario ESPN e probabilità Moneyline stimate con un modello Elo cronologico. Seleziona vittoria casa o trasferta per aggiungere l'evento alla stessa schedina del calcio.</p></div></div>
+  <div class="nba-builder-filters">
+   <label class="field">Cerca squadra<input id="nbaBuilderSearch" type="search" placeholder="Lakers, Celtics…" autocomplete="off"></label>
+   <label class="field">Data partita<input id="nbaBuilderDate" type="date"></label>
+  </div>
+  <div class="nba-builder-proposal-controls">
+   <label class="field">Probabilità minima: <output id="nbaBuilderThresholdValue">55%</output><input id="nbaBuilderThreshold" type="range" min="50" max="90" step="1" value="55"></label>
+   <label class="field">Periodo<select id="nbaBuilderPeriod"><option value="7" selected>Prossimi 7 giorni</option><option value="14">Prossimi 14 giorni</option><option value="30">Prossimi 30 giorni</option><option value="all">Tutte le partite future</option></select></label>
+   <label class="field">Massimo eventi<input id="nbaBuilderMax" type="number" min="1" max="15" step="1" value="5" inputmode="numeric"></label>
+  </div>
+  <button type="button" id="nbaBuilderGenerate" class="primary" style="width:100%">Genera proposta NBA</button>
+  <div id="nbaBuilderProposal" class="nba-builder-proposal" aria-live="polite"><div class="empty-state">La proposta verrà generata dopo il caricamento del calendario NBA.</div></div>
+  <div class="nba-builder-list-head"><div><h3>Partite NBA</h3><p id="nbaBuilderSummary" class="status-line">Caricamento calendario NBA…</p></div><button type="button" id="nbaBuilderRefresh" class="secondary">Aggiorna</button></div>
+  <div id="nbaBuilderList" class="nba-builder-list"><div class="loading-state">Caricamento calendario NBA…</div></div>
+  <button type="button" id="nbaBuilderMore" class="secondary" style="width:100%;margin-top:10px" hidden>Mostra altre partite</button>
+  <p id="nbaBuilderStatus" class="status-line" aria-live="polite">Le selezioni NBA vengono aggiunte alla schedina condivisa.</p>
+  <p class="nba-builder-note">Disponibile in questa fase: Moneyline (vittoria casa/trasferta). Spread e Over/Under non vengono proposti perché non sono ancora supportati da probabilità calibrate. Le quote non vengono inventate: inseriscile nella schedina solo dopo averle verificate presso il bookmaker.</p>
+ </section>
   
   </section>
   <section id="betWorkspaceSlip" class="bet-workspace-panel" role="tabpanel" aria-labelledby="betWorkspaceSlipButton" hidden>
 
  <section class="section panel panel-pad" id="manualBuilder">
-  <div class="section-head"><div><div class="eyebrow">SCHEDINA PERSONALE</div><h2>Le tue selezioni</h2><p>Qui trovi le selezioni di calcio. Puoi modificare le quote, rimuovere gli eventi e salvare la schedina.</p></div></div>
+  <div class="section-head"><div><div class="eyebrow">SCHEDINA PERSONALE</div><h2>Le tue selezioni</h2><p>Qui trovi le selezioni di calcio e NBA in un unico riepilogo. Puoi modificare le quote, rimuovere gli eventi e salvare una schedina mista.</p></div></div>
   <div id="manualSlipSummary"><div class="empty-state">Nessuna selezione. Vai su <a href="./matches.html">Partite</a> e aggiungi gli esiti che vuoi inserire nella schedina.</div></div>
   <div class="manual-summary-actions"><button id="saveManualSlip" type="button" class="primary" style="flex:1;margin-top:10px">Salva schedina</button><button id="cancelEditTicket" type="button" class="secondary" style="margin-top:10px" hidden>Annulla modifica</button></div>
   <p class="bet-slip-helper">Salvare registra la schedina in MatchMind: non invia una scommessa al bookmaker.</p>
@@ -182,6 +202,24 @@ body[data-page="bets"] .bet-sisal-details[open]>summary{padding-bottom:12px;bord
  body[data-page="bets"] .bet-workspace-tab{min-height:42px;padding:8px 6px;font-size:12px}
  body[data-page="bets"] .bet-sisal-details{padding:13px}
 }
+
+
+.builder-sport-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px;padding:4px;border:1px solid #263640;border-radius:12px;background:#101920}
+.builder-sport-button{min-height:42px;border:1px solid transparent;border-radius:9px;background:transparent;color:#aab8bd;font-weight:800;cursor:pointer}
+.builder-sport-button.active{border-color:rgba(196,243,106,.55);background:rgba(196,243,106,.14);color:#d8ff91}
+.nba-builder-panel[hidden]{display:none!important}.nba-builder-filters,.nba-builder-proposal-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nba-builder-proposal-controls{grid-template-columns:1.2fr 1fr .8fr;margin:12px 0}
+.nba-builder-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}.nba-builder-list-head h3{margin:0}.nba-builder-list-head p{margin:4px 0 0}
+.nba-builder-list{display:grid;gap:9px}.nba-builder-game{padding:12px;border:1px solid #293946;border-radius:12px;background:#101a23}
+.nba-builder-game-head{display:flex;flex-direction:column;gap:4px}.nba-builder-game-head b{font-size:.96rem}.nba-builder-game-head small,.nba-builder-model-meta{color:#91a0ad;font-size:.76rem}
+.nba-builder-model-meta{display:flex;justify-content:space-between;gap:8px;margin:8px 0}
+.nba-builder-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nba-builder-pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 6px;border:1px solid #344654;border-radius:9px;background:#17232d;color:#dce7ef;font-size:.78rem;cursor:pointer}
+.nba-builder-pick b{font-size:1rem;color:#c4f36a}.nba-builder-pick.is-selected{border-color:#c4f36a;background:#24351c}
+.nba-builder-proposal{display:grid;gap:7px;margin-top:12px}.nba-builder-proposal-summary{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid #344654;border-radius:9px;background:#111b24}
+.nba-builder-proposal-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;border-bottom:1px solid #263640}
+.nba-builder-proposal-row span{display:flex;flex-direction:column;gap:3px}.nba-builder-proposal-row small{color:#91a0ad}.nba-builder-proposal-row>b{color:#c4f36a}
+.nba-builder-note{color:#9aa9b8;font-size:.76rem;line-height:1.45;margin:10px 0}
+@media(max-width:560px){.nba-builder-filters,.nba-builder-proposal-controls{grid-template-columns:1fr}.nba-builder-list-head{align-items:flex-start}.nba-builder-picks{grid-template-columns:1fr 1fr}}
 
 </style></main>
 </body>
