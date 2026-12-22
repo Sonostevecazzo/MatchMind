@@ -33,7 +33,7 @@ nba_ui=(ROOT/"nba-builder-ui.js").read_text(encoding="utf-8")
 assert "localDate(game.start)" in nba_builder and 'timeZone:"Europe/Rome"' in nba_builder, "NBA proposal dates must use Europe/Rome"
 assert "localDate(g.start)" in nba_ui, "NBA fixture filters must use Europe/Rome"
 assert "Trasferimento NBA non disponibile" in bets, "NBA must not be sent to the football-only Sisal bridge"
-assert "matchmind-pwa-v161-nba-builder" in sw and "./nba-builder-ui.js?v=20261222-nba-builder-1" in sw, "PWA cache must include the NBA builder assets"
+assert "matchmind-pwa-v162-nba-builder-fix" in sw and "./nba-builder-ui.js?v=20261222-nba-builder-2" in sw, "PWA cache must include the current NBA builder assets"
 assert bets.count("data-duplicate-ticket=") == 2, "Both open and archived tickets must expose duplication"
 assert "function duplicateTicket(ticket)" in bets and 'status:"Da giocare",result:null' in bets
 assert 'const MATCHMIND_URL = "https://matchmind-3te.pages.dev/bets.html"' in sisal, "Sisal overlay must link to the main MatchMind app"
