@@ -5,8 +5,9 @@ export function normalizeNbaEvent(event) {
   const comp=event?.competitions?.[0]||{},list=Array.isArray(comp.competitors)?comp.competitors:[];
   const home=list.find(c=>c.homeAway==="home"),away=list.find(c=>c.homeAway==="away");
   if(!home||!away||!event?.date)return null;
-  const type=comp.status?.type||{},done=Boolean(type.completed),hp=n(home.score),ap=n(away.score);
-  return {id:String(event.id||""),start:event.date,home:home.team?.displayName||"",homeAbbr:home.team?.abbreviation||"",homeLogo:home.team?.logo||null,away:away.team?.displayName||"",awayAbbr:away.team?.abbreviation||"",awayLogo:away.team?.logo||null,hp:done?hp:null,ap:done?ap:null,status:done?"FT":type.state==="in"?"LIVE":"NS",statusLabel:type.shortDetail||type.description||"",seasonType:event.season?.type??null};
+  const type=comp.status?.type||{},done=Boolean(type.completed),state=String(type.state||"").toLowerCase(),typeName=String(type.name||"").toUpperCase(),hp=n(home.score),ap=n(away.score);
+  const status=done?"FT":state==="in"?"LIVE":typeName.includes("CANCEL")?"CANCELED":typeName.includes("POSTPON")?"POSTPONED":state==="pre"?"NS":"UNKNOWN";
+  return {id:String(event.id||""),start:event.date,home:home.team?.displayName||"",homeAbbr:home.team?.abbreviation||"",homeLogo:home.team?.logo||null,away:away.team?.displayName||"",awayAbbr:away.team?.abbreviation||"",awayLogo:away.team?.logo||null,hp:done?hp:null,ap:done?ap:null,status,statusLabel:type.shortDetail||type.description||"",seasonType:event.season?.type??null};
 }
 export function seasonMonths(startYear){return [10,11,12].map(m=>`${startYear}${String(m).padStart(2,"0")}`).concat([1,2,3,4,5,6].map(m=>`${startYear+1}${String(m).padStart(2,"0")}`));}
 export function currentSeasonStart(now=new Date()){return now.getUTCMonth()>=8?now.getUTCFullYear():now.getUTCFullYear()-1;}
@@ -28,6 +29,9 @@ export function buildNbaModel(games,{k=20,homeAdv=70,carryOver=.75}={}) {
   }
   return {elo,pts,leagueAvg:leagueGames?leagueTotal/leagueGames/2:114,homeAdv,sample:finished.length};
 }
+export function isRegularSeasonGame(game){
+  return Boolean(game)&&(game.seasonType==null||Number(game.seasonType)!==1);
+}
 export function predictNba(model,home,away){
   const rh=model.elo.get(home)??1500,ra=model.elo.get(away)??1500,pHome=1/(1+10**((ra-(rh+model.homeAdv))/400)),avg=model.leagueAvg,h=model.pts.get(home),a=model.pts.get(away);
   const shrink=(value,games)=>(value*games+avg*5)/(games+5),hOff=shrink(h?h.for/h.games:avg,h?.games||0),hDef=shrink(h?h.against/h.games:avg,h?.games||0),aOff=shrink(a?a.for/a.games:avg,a?.games||0),aDef=shrink(a?a.against/a.games:avg,a?.games||0);
@@ -42,7 +46,7 @@ export async function getNbaSchedule({now=new Date(),fetchImpl=fetch}={}){
   if(!games.length)throw new Error(errors[0]||"ESPN non ha restituito partite NBA.");
   games.sort((a,b)=>a.start.localeCompare(b.start));
   const model=buildNbaModel(games),seasonStartIso=`${season}-09-01`;
-  const current=games.filter(g=>g.start>=seasonStartIso).map(g=>({...g,prediction:g.status==="FT"?null:predictNba(model,g.home,g.away)}));
+  const current=games.filter(g=>g.start>=seasonStartIso&&isRegularSeasonGame(g)).map(g=>({...g,prediction:g.status==="FT"||g.status!=="NS"?null:predictNba(model,g.home,g.away)}));
   const standings=[...model.pts.entries()].map(([team,p])=>({team,games:p.games,wins:p.w,losses:p.l,elo:Math.round(model.elo.get(team)??1500),pointsFor:p.games?Math.round(p.for/p.games*10)/10:null,pointsAgainst:p.games?Math.round(p.against/p.games*10)/10:null})).sort((a,b)=>b.elo-a.elo);
   return {source:"ESPN · NBA",season:`${season}-${String(season+1).slice(-2)}`,games:current,standings,sample:model.sample,errors,updatedAt:new Date().toISOString()};
 }
