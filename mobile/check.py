@@ -20,9 +20,10 @@ pages=(ROOT/"site-pages.js").read_text(encoding="utf-8")
 readme=(ROOT/"README.md").read_text(encoding="utf-8")
 assert bets.count('data-duplicate-ticket=') == 2, "Both open and archived tickets must expose duplication"
 assert "function duplicateTicket(ticket)" in bets and 'status:"Da giocare",result:null' in bets
-assert 'const MATCHMIND_URL = "https://matchmind-3te.pages.dev/bets.html"' in sisal, "Sisal overlay must link to the main MatchMind app"
-assert "// @version      3.6.5" in sisal and 'const MM_SCRIPT_VERSION = "3.6.5"' in sisal, "Sisal userscript release metadata must match"
-assert 'x.sport !== "nba"' in sisal and 'competition: String(x.competition || "serie-a")' in sisal, "MatchMind handoff must accept football only and retain competition"
+assert "// @version      4.0.0" in sisal and 'const VERSION = "4.0.0"' in sisal, "Sisal highlighter release metadata must match"
+assert "function calculateMatchMindForecast(" in sisal and "function resolveOddsButton(btn)" in sisal
+assert "function scan()" in sisal and "mm-sisal-green" in sisal and "mm-sisal-blue" in sisal and "mm-sisal-red" in sisal
+assert "autoPlayQueue" not in sisal and "sendToMatchMind" not in sisal and "mm-widget" not in sisal, "Sisal script must only highlight selections and probabilities"
 assert "non sono integrati: non è stato verificato un endpoint pubblico gratuito e stabile" in pages, "Unverified model providers must not be presented as active"
 assert "does not call OddsPapi or any paid odds service" in readme and "returned by OddsPapi" not in readme, "Do not document a paid/unverified odds integration as active"
 assert "Il Live funziona solo se API_FOOTBALL_KEY" not in settings, "ESPN must remain available without API keys"
