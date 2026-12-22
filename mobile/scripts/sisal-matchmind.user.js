@@ -511,7 +511,13 @@
   function classify(rows) {
     const groups=new Map();
     for (const row of rows) {
-      const key=[canonicalTeam(row.home),canonicalTeam(row.away),row.market].join("|");
+      const groupKey = row.key === "home" || row.key === "draw" || row.key === "away" ? "1x2" :
+        row.key.startsWith("dc") ? "double-chance" :
+        row.key === "over15" || row.key === "under15" ? "goals-15" :
+        row.key === "over25" || row.key === "under25" ? "goals-25" :
+        row.key === "over35" || row.key === "under35" ? "goals-35" :
+        row.key === "bttsYes" || row.key === "bttsNo" ? "btts" : row.key;
+      const key=[canonicalTeam(row.home),canonicalTeam(row.away),groupKey].join("|");
       if (!groups.has(key)) groups.set(key,[]);
       groups.get(key).push(row);
     }
@@ -564,6 +570,8 @@
     const relevant=mutations.some(m=>{
       const target=m.target && (m.target.nodeType===1?m.target:m.target.parentElement);
       if (target && target.closest && target.closest("."+TAG_CLASS)) return false;
+      if (m.addedNodes.length && Array.from(m.addedNodes).every(node =>
+        node.nodeType===1 && (node.matches("."+TAG_CLASS) || node.querySelector("."+TAG_CLASS)))) return false;
       return m.addedNodes.length>0 || m.type==="characterData";
     });
     if (relevant) scheduleScan(700);
