@@ -15,7 +15,9 @@ test("NBA proposal filters finished games, period and probability and never inve
   {id:"a",home:"Boston Celtics",away:"New York Knicks",start:"2026-12-23T00:30:00Z",status:"NS",prediction:{homeWin:.68,awayWin:.32,reliable:true}},
   {id:"b",home:"Milwaukee Bucks",away:"Orlando Magic",start:"2026-12-24T00:00:00Z",status:"NS",prediction:{homeWin:.44,awayWin:.56,reliable:true}},
   {id:"c",home:"Denver Nuggets",away:"Phoenix Suns",start:"2027-01-20T02:00:00Z",status:"NS",prediction:{homeWin:.72,awayWin:.28,reliable:false}},
-  {id:"d",home:"Miami Heat",away:"Chicago Bulls",start:"2026-12-21T01:00:00Z",status:"FT",prediction:{homeWin:.7,awayWin:.3,reliable:true}}
+  {id:"d",home:"Miami Heat",away:"Chicago Bulls",start:"2026-12-21T01:00:00Z",status:"FT",prediction:{homeWin:.7,awayWin:.3,reliable:true}},
+  {id:"stale",home:"Miami Heat",away:"Chicago Bulls",start:"2026-12-22T11:00:00Z",status:"NS",prediction:{homeWin:.8,awayWin:.2,reliable:true}},
+  {id:"at-now",home:"Miami Heat",away:"Chicago Bulls",start:"2026-12-22T12:00:00Z",status:"NS",prediction:{homeWin:.8,awayWin:.2,reliable:true}}
  ];
  games.push({id:"live",home:"Los Angeles Lakers",away:"Golden State Warriors",start:"2026-12-22T13:00:00Z",status:"LIVE",prediction:{homeWin:.88,awayWin:.12,reliable:true}});
  const result=builder.buildProposal(games,{now,minProbability:.55,maxSelections:5,periodDays:7});
