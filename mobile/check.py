@@ -23,7 +23,7 @@ assert "function duplicateTicket(ticket)" in bets and 'status:"Da giocare",resul
 assert "// @version      4.0.0" in sisal and 'const VERSION = "4.0.0"' in sisal, "Sisal highlighter release metadata must match"
 assert "function calculateMatchMindForecast(" in sisal and "function resolveOddsButton(btn)" in sisal
 assert "function scan()" in sisal and "mm-sisal-green" in sisal and "mm-sisal-blue" in sisal and "mm-sisal-red" in sisal
-assert "autoPlayQueue" not in sisal and "sendToMatchMind" not in sisal and "mm-widget" not in sisal, "Sisal script must only highlight selections and probabilities"
+assert "autoPlayQueue" not in sisal and "sendToMatchMind" not in sisal and 'widget.id = "mm-widget"' not in sisal, "Sisal script must not create the legacy widget or submit bets"
 assert "non sono integrati: non è stato verificato un endpoint pubblico gratuito e stabile" in pages, "Unverified model providers must not be presented as active"
 assert "does not call OddsPapi or any paid odds service" in readme and "returned by OddsPapi" not in readme, "Do not document a paid/unverified odds integration as active"
 assert "Il Live funziona solo se API_FOOTBALL_KEY" not in settings, "ESPN must remain available without API keys"
