@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-12-22T14:45:17Z",
+  "last_updated": "2026-12-22T20:38:56Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -31,14 +31,14 @@
       "assenze_difesa": 0,
       "infortunati": [
         {
-          "player": "Holm",
-          "detail": "Lo svedese KO in Nazionale il 26 settembre vittima di un problema al tendine della coscia destra. Ha deciso di operarsi e affronterà un lungo stop. Ipotesi di rientro in campo da fine febbraio.",
-          "role": "Altro"
-        },
-        {
           "player": "Ferguson",
           "detail": "il centrocampista fermo da metà dicembre per una lesione di secondo grado al retto femorale destro, recuperabile dall'inizio di febbraio.",
           "role": "Centrocampo"
+        },
+        {
+          "player": "Dovbyk",
+          "detail": "l'attaccante non al meglio per noie muscolari e non convocato nel turno precedente a Firenze. A rischio la sua convocazione anche nella 17a giornata di campionato contro la Juventus (3 gennaio).",
+          "role": "Attacco"
         },
         {
           "player": "Enem",
@@ -46,9 +46,9 @@
           "role": "Attacco"
         },
         {
-          "player": "Dovbyk",
-          "detail": "l'attaccante non al meglio per noie muscolari e non convocato nel turno precedente a Firenze. A rischio la sua convocazione anche nella 17a giornata di campionato contro la Juventus (3 gennaio).",
-          "role": "Attacco"
+          "player": "Holm",
+          "detail": "Lo svedese KO in Nazionale il 26 settembre vittima di un problema al tendine della coscia destra. Ha deciso di operarsi e affronterà un lungo stop. Ipotesi di rientro in campo da fine febbraio.",
+          "role": "Altro"
         }
       ],
       "squalificati": [],
@@ -68,7 +68,7 @@
         },
         {
           "player": "Mina",
-          "detail": "il colombiano KO il 20 dicembre a Torino contro i granata per un risentimento muscolare alla gamba destra che andrà valutato nei prossimi giorni.",
+          "detail": "il colombiano KO il 20 dicembre a Torino contro i granata per una lesione al soleo della gamba sinistra, rientro dalla seconda metà di gennaio.",
           "role": "Altro"
         },
         {
@@ -119,13 +119,18 @@
     },
     "Fiorentina": {
       "team": "Fiorentina",
-      "totale_assenze": 5,
+      "totale_assenze": 7,
       "assenze_attacco": 0,
       "assenze_difesa": 3,
       "infortunati": [
         {
-          "player": "Pongracic",
-          "detail": "il difensore il 15 ottobre contro l'Inter ha rimediato una lesione mio-fasciale a carico del capo lungo del bicipite femorale della coscia destra, rientro dall'inizio di gennaio e da valutare la convocazione nella 17a contro la Lazio.",
+          "player": "Goncalves P.",
+          "detail": "il centrocampista offensivo viola si è fermato il 20 dicembre contro il Bologna al Franchi per un fastidio alla caviglia che andrà valutato. Verso il forfait nella 17a contro la Lazio.",
+          "role": "Centrocampo"
+        },
+        {
+          "player": "Parisi",
+          "detail": "il cursore di fascia della Viola sta ultimando l'iter di recupero dall'infortunio al legamento crociato al ginocchio, punta a tornare convocabile dall'inizio di gennaio.",
           "role": "Difesa"
         },
         {
@@ -134,14 +139,9 @@
           "role": "Difesa"
         },
         {
-          "player": "Parisi",
-          "detail": "il cursore di fascia della Viola sta ultimando l'iter di recupero dall'infortunio al legamento crociato al ginocchio, punta a tornare convocabile dall'inizio di gennaio.",
+          "player": "Pongracic",
+          "detail": "il difensore il 15 ottobre contro l'Inter ha rimediato una lesione mio-fasciale a carico del capo lungo del bicipite femorale della coscia destra, rientro dall'inizio di gennaio e da valutare la convocazione nella 17a contro la Lazio.",
           "role": "Difesa"
-        },
-        {
-          "player": "Goncalves P.",
-          "detail": "il centrocampista offensivo viola si è fermato il 20 dicembre contro il Bologna al Franchi per un fastidio alla caviglia che andrà valutato. Verso il forfait nella 17a contro la Lazio.",
-          "role": "Centrocampo"
         }
       ],
       "squalificati": [
@@ -149,20 +149,36 @@
           "player": "Oulai",
           "detail": "",
           "role": "Altro"
+        },
+        {
+          "player": "Viery",
+          "detail": "",
+          "role": "Altro"
+        },
+        {
+          "player": "Dragusin",
+          "detail": "",
+          "role": "Altro"
         }
       ],
       "diffidati": [],
-      "summary": "4 infortunati, 1 squalificati"
+      "summary": "4 infortunati, 3 squalificati"
     },
     "Frosinone": {
       "team": "Frosinone",
-      "totale_assenze": 0,
+      "totale_assenze": 1,
       "assenze_attacco": 0,
       "assenze_difesa": 0,
       "infortunati": [],
-      "squalificati": [],
+      "squalificati": [
+        {
+          "player": "Cittadini",
+          "detail": "",
+          "role": "Altro"
+        }
+      ],
       "diffidati": [],
-      "summary": "Nessuna assenza segnalata"
+      "summary": "0 infortunati, 1 squalificati"
     },
     "Genoa": {
       "team": "Genoa",
@@ -253,12 +269,12 @@
       ],
       "squalificati": [
         {
-          "player": "Tavares N.",
+          "player": "Provstgaard",
           "detail": "",
           "role": "Altro"
         },
         {
-          "player": "Provstgaard",
+          "player": "Zaccagni",
           "detail": "",
           "role": "Altro"
         }
@@ -351,7 +367,7 @@
     },
     "Monza": {
       "team": "Monza",
-      "totale_assenze": 3,
+      "totale_assenze": 4,
       "assenze_attacco": 1,
       "assenze_difesa": 0,
       "infortunati": [
@@ -371,10 +387,15 @@
           "player": "Kouadio",
           "detail": "",
           "role": "Altro"
+        },
+        {
+          "player": "Colombo L.",
+          "detail": "",
+          "role": "Altro"
         }
       ],
       "diffidati": [],
-      "summary": "2 infortunati, 1 squalificati"
+      "summary": "2 infortunati, 2 squalificati"
     },
     "Napoli": {
       "team": "Napoli",
@@ -456,7 +477,7 @@
     },
     "Roma": {
       "team": "Roma",
-      "totale_assenze": 2,
+      "totale_assenze": 4,
       "assenze_attacco": 0,
       "assenze_difesa": 1,
       "infortunati": [
@@ -468,13 +489,23 @@
       ],
       "squalificati": [
         {
+          "player": "De Roon",
+          "detail": "",
+          "role": "Altro"
+        },
+        {
           "player": "Balerdi",
+          "detail": "",
+          "role": "Altro"
+        },
+        {
+          "player": "Soulè",
           "detail": "",
           "role": "Altro"
         }
       ],
       "diffidati": [],
-      "summary": "1 infortunati, 1 squalificati"
+      "summary": "1 infortunati, 3 squalificati"
     },
     "Sassuolo": {
       "team": "Sassuolo",
@@ -482,6 +513,11 @@
       "assenze_attacco": 1,
       "assenze_difesa": 1,
       "infortunati": [
+        {
+          "player": "Konè I.",
+          "detail": "il centrocampista canadese vittima a giugno nella gara dei Mondiali di una rottura di tibia e perone. Operato, punta a tornare in campo da inizio gennaio e ora da valutare la convocazione nel prossimo turno contro l'Inter a San Siro.",
+          "role": "Attacco"
+        },
         {
           "player": "Adzic",
           "detail": "Il centrocampista fermo da metà novembre a causa di un fastidio al ginocchio (gli accertamenti diagnostici hanno evidenziato un piccolo distacco osteo-condrale) e operato il 26 novembre. Lungo stop, la sua stagione è, presumibilmente, terminata anzitempo.",
@@ -491,11 +527,6 @@
           "player": "Leysen F.",
           "detail": "il difensore KO l'11 ottobre contro il Milan vittima di una lesione al crociato anteriore del ginocchio sinistro. Lungo stop, ipotesi rientro in campo da aprile.",
           "role": "Difesa"
-        },
-        {
-          "player": "Konè I.",
-          "detail": "il centrocampista canadese vittima a giugno nella gara dei Mondiali di una rottura di tibia e perone. Operato, punta a tornare in campo da inizio gennaio e ora da valutare la convocazione nel prossimo turno contro l'Inter a San Siro.",
-          "role": "Attacco"
         }
       ],
       "squalificati": [
@@ -585,12 +616,12 @@
           "role": "Altro"
         },
         {
-          "player": "Perez K.",
+          "player": "Sohm",
           "detail": "",
           "role": "Altro"
         },
         {
-          "player": "Sohm",
+          "player": "Perez K.",
           "detail": "",
           "role": "Altro"
         },
