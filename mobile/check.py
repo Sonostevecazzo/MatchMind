@@ -28,6 +28,10 @@ assert 'data-builder-sport="nba"' in bets_html and 'id="nbaBuilderView"' in bets
 assert "return footballRows.concat(nbaRows);" in bets, "NBA and football must render in the same shared slip"
 assert "const rows=selectedRows();" in bets and "count.textContent=String(rows.length)" in bets, "Shared slip count must include football and NBA"
 assert "localStorage.setItem(KEY,JSON.stringify(rows))" in (ROOT/"nba-builder-ui.js").read_text(encoding="utf-8"), "NBA builder must persist in the existing shared selections store"
+nba_builder=(ROOT/"nba-builder.js").read_text(encoding="utf-8")
+nba_ui=(ROOT/"nba-builder-ui.js").read_text(encoding="utf-8")
+assert "localDate(game.start)" in nba_builder and "timeZone:"+"\\"+"Europe/Rome" in nba_builder, "NBA proposal dates must use Europe/Rome"
+assert "localDate(g.start)" in nba_ui, "NBA fixture filters must use Europe/Rome"
 assert "Trasferimento NBA non disponibile" in bets, "NBA must not be sent to the football-only Sisal bridge"
 assert "matchmind-pwa-v161-nba-builder" in sw and "./nba-builder-ui.js?v=20261222-nba-builder-1" in sw, "PWA cache must include the NBA builder assets"
 assert bets.count("data-duplicate-ticket=") == 2, "Both open and archived tickets must expose duplication"
