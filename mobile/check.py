@@ -17,28 +17,35 @@ nba_api=(ROOT/"functions"/"api"/"public"/"nba.js").read_text(encoding="utf-8")
 subprocess.run(["node","--input-type=module","--check"],input=nba_api,text=True,check=True)
 subprocess.run(["node","--check",str(ROOT/"scripts"/"sisal-matchmind.user.js")],check=True)
 bets=(ROOT/"bets.js").read_text(encoding="utf-8")
+bets_html=(ROOT/"bets.html").read_text(encoding="utf-8")
+sw=(ROOT/"sw.js").read_text(encoding="utf-8")
 sisal=(ROOT/"scripts"/"sisal-matchmind.user.js").read_text(encoding="utf-8")
 settings=(ROOT/"settings.html").read_text(encoding="utf-8")
 pages=(ROOT/"site-pages.js").read_text(encoding="utf-8")
 readme=(ROOT/"README.md").read_text(encoding="utf-8")
-bets_html=(ROOT/"bets.html").read_text(encoding="utf-8")
-sw=(ROOT/"sw.js").read_text(encoding="utf-8")
+
+# NBA builder integration: one shared local slip, no fake odds, football-only Sisal bridge.
 assert "nba-builder-ui.js" in bets_html and "nba-builder.js" in bets_html
 assert 'data-builder-sport="nba"' in bets_html and 'id="nbaBuilderView"' in bets_html
 assert "return footballRows.concat(nbaRows);" in bets, "NBA and football must render in the same shared slip"
 assert "const rows=selectedRows();" in bets and "count.textContent=String(rows.length)" in bets, "Shared slip count must include football and NBA"
-assert "localStorage.setItem(KEY,JSON.stringify(rows))" in (ROOT/"nba-builder-ui.js").read_text(encoding="utf-8"), "NBA builder must persist in the existing shared selections store"
-nba_builder=(ROOT/"nba-builder.js").read_text(encoding="utf-8")
 nba_ui=(ROOT/"nba-builder-ui.js").read_text(encoding="utf-8")
-assert "localDate(game.start)" in nba_builder and 'timeZone:"Europe/Rome"' in nba_builder, "NBA proposal dates must use Europe/Rome"
-assert "localDate(g.start)" in nba_ui, "NBA fixture filters must use Europe/Rome"
+nba_builder=(ROOT/"nba-builder.js").read_text(encoding="utf-8")
+assert 'localStorage.setItem(KEY,JSON.stringify(rows))' in nba_ui, "NBA builder must persist in the existing shared selections store"
+assert 'timeZone:"Europe/Rome"' in nba_ui and 'timeZone:"Europe/Rome"' in nba_builder, "NBA date labels and proposals must use Europe/Rome"
+assert 'game.status==="NS"' in nba_builder and 'g.status==="NS"' in nba_ui, "Only pre-game NBA fixtures may be selected"
+assert "function settleResult(game,side)" in nba_builder and "settleResult(game,selection.side)" in bets, "NBA archive must validate scores before settling"
 assert "Trasferimento NBA non disponibile" in bets, "NBA must not be sent to the football-only Sisal bridge"
 assert "matchmind-pwa-v162-nba-builder-fix" in sw and "./nba-builder-ui.js?v=20261222-nba-builder-2" in sw, "PWA cache must include the current NBA builder assets"
-assert bets.count("data-duplicate-ticket=") == 2, "Both open and archived tickets must expose duplication"
+assert bets.count('data-duplicate-ticket=') == 2, "Both open and archived tickets must expose duplication"
 assert "function duplicateTicket(ticket)" in bets and 'status:"Da giocare",result:null' in bets
-assert 'const MATCHMIND_URL = "https://matchmind-3te.pages.dev/bets.html"' in sisal, "Sisal overlay must link to the main MatchMind app"
-assert "// @version      3.6.5" in sisal and 'const MM_SCRIPT_VERSION = "3.6.5"' in sisal, "Sisal userscript release metadata must match"
-assert 'x.sport !== "nba"' in sisal and 'competition: String(x.competition || "serie-a")' in sisal, "MatchMind handoff must accept football only and retain competition"
+
+assert bets.count('data-duplicate-ticket=') == 2, "Both open and archived tickets must expose duplication"
+assert "function duplicateTicket(ticket)" in bets and 'status:"Da giocare",result:null' in bets
+assert "// @version      4.0.0" in sisal and 'const VERSION = "4.0.0"' in sisal, "Sisal highlighter release metadata must match"
+assert "function calculateMatchMindForecast(" in sisal and "function resolveOddsButton(btn)" in sisal
+assert "function scan()" in sisal and "mm-sisal-green" in sisal and "mm-sisal-blue" in sisal and "mm-sisal-red" in sisal
+assert "autoPlayQueue" not in sisal and "sendToMatchMind" not in sisal and 'widget.id = "mm-widget"' not in sisal, "Sisal script must not create the legacy widget or submit bets"
 assert "non sono integrati: non è stato verificato un endpoint pubblico gratuito e stabile" in pages, "Unverified model providers must not be presented as active"
 assert "does not call OddsPapi or any paid odds service" in readme and "returned by OddsPapi" not in readme, "Do not document a paid/unverified odds integration as active"
 assert "Il Live funziona solo se API_FOOTBALL_KEY" not in settings, "ESPN must remain available without API keys"
