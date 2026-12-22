@@ -15,3 +15,14 @@ test("NBA Elo probabilities are complementary and finite",()=>{
  const model=buildNbaModel(games),prediction=predictNba(model,"Boston Celtics","New York Knicks");
  assert.ok(prediction.homeWin>0&&prediction.homeWin<1);assert.ok(Math.abs(prediction.homeWin+prediction.awayWin-1)<1e-12);assert.ok(Number.isFinite(prediction.total));assert.equal(prediction.reliable,true);
 });
+
+test("NBA Elo history excludes preseason games",()=>{
+ const games=[
+  {start:"2026-10-10T00:00:00Z",status:"FT",seasonType:1,home:"Boston Celtics",away:"New York Knicks",hp:150,ap:80},
+  {start:"2026-10-25T00:00:00Z",status:"FT",seasonType:2,home:"Boston Celtics",away:"New York Knicks",hp:105,ap:100}
+ ];
+ const model=buildNbaModel(games);
+ assert.equal(model.sample,1);
+ assert.equal(model.pts.get("Boston Celtics").games,1);
+ assert.equal(model.pts.get("Boston Celtics").for,105);
+});
