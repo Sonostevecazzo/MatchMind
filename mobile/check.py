@@ -22,6 +22,7 @@ settings=(ROOT/"settings.html").read_text(encoding="utf-8")
 pages=(ROOT/"site-pages.js").read_text(encoding="utf-8")
 readme=(ROOT/"README.md").read_text(encoding="utf-8")
 bets_html=(ROOT/"bets.html").read_text(encoding="utf-8")
+sw=(ROOT/"sw.js").read_text(encoding="utf-8")
 assert "nba-builder-ui.js" in bets_html and "nba-builder.js" in bets_html
 assert 'data-builder-sport="nba"' in bets_html and 'id="nbaBuilderView"' in bets_html
 assert "return footballRows.concat(nbaRows);" in bets, "NBA and football must render in the same shared slip"
