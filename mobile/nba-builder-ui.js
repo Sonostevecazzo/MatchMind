@@ -13,6 +13,7 @@ function currentPick(id){return read().find(x=>x&&x.sport==="nba"&&String(x.id||
 function togglePick(game,side){
  const all=read(),id=String(game.id),old=all.find(x=>x&&x.sport==="nba"&&String(x.id||x.eventId)===id);
  if(old&&old.side===side){write(all.filter(x=>x!==old));return;}
+ if(game.status!=="NS")return;
  const probability=Number(side==="home"?game.prediction?.homeWin:game.prediction?.awayWin);
  if(!Number.isFinite(probability)||probability<=0||probability>=1)return;
  const pick={sport:"nba",competition:"nba",id,eventId:id,home:String(game.home),away:String(game.away),homeAbbr:String(game.homeAbbr||""),awayAbbr:String(game.awayAbbr||""),start:String(game.start),date:localDate(game.start),side,team:side==="home"?String(game.home):String(game.away),marketKey:"nbaMoneyline:"+side,probability,prob:probability,odds:null,sampleEnough:game.prediction.reliable===true,historyCount:0,predictionMethod:"NBA Elo"};
@@ -21,7 +22,7 @@ function togglePick(game,side){
 function render(){
  const list=$("nbaBuilderList");if(!list)return;
  const now=Date.now(),q=state.query.toLowerCase();
- const rows=state.games.filter(g=>g&&g.status!=="FT"&&Date.parse(g.start)>=now-6*60*60*1000&&(!q||String(g.home+" "+g.away).toLowerCase().includes(q))&&(!state.date||localDate(g.start)===state.date));
+ const rows=state.games.filter(g=>g&&g.status==="NS"&&Number.isFinite(Date.parse(g.start))&&Date.parse(g.start)>=now-6*60*60*1000&&(!q||String(g.home+" "+g.away).toLowerCase().includes(q))&&(!state.date||localDate(g.start)===state.date));
  $("nbaBuilderSummary").textContent=rows.length+" partite disponibili · fonte ESPN · aggiornamento "+(state.updatedAt?dateText(state.updatedAt):"non disponibile");
  list.innerHTML=rows.length?rows.slice(0,state.shown).map(game=>{
   const pick=currentPick(game.id),p=game.prediction||{},selected=pick?.side;
@@ -34,7 +35,7 @@ function renderProposal(result){
  const box=$("nbaBuilderProposal");if(!box)return;
  if(!result?.available||!result.selections.length){box.innerHTML='<div class="empty-state">Nessuna proposta con questa soglia. Riduci la probabilità minima o amplia il periodo.</div>';return;}
  box.innerHTML='<div class="nba-builder-proposal-summary"><b>'+result.selections.length+' eventi</b><span>Probabilità combinata indicativa: '+pct(result.probability)+'</span></div>'+
- result.selections.map(x=>'<div class="nba-builder-proposal-row"><span><b>'+esc(x.away)+' @ '+esc(x.home)+'</b><small>'+esc(x.side==="home"?"Vittoria casa":"Vittoria trasferta")+' · '+esc(dateText(x.start))+'</small></span><b>'+pct(x.probability)+'</b></div>').join("")+
+ result.selections.map(x=>'<div class="nba-builder-proposal-row"><span><b>'+esc(x.away)+' @ '+esc(x.home)+'</b><small>'+esc(x.side==="home"?"Vittoria casa":"Vittoria trasferta")+' · '+esc(dateText(x.start))+' · '+(x.reliable?"Campione ≥ 5 gare":"Campione ridotto · affidabilità bassa")+'</small></span><b>'+pct(x.probability)+'</b></div>').join("")+
  '<p class="nba-builder-note">'+esc(result.warning)+' La probabilità combinata assume indipendenza tra partite.</p><button type="button" class="primary" id="nbaBuilderAddProposal">Aggiungi alla schedina condivisa</button>';
 }
 function buildProposal(){
