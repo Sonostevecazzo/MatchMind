@@ -1,10 +1,10 @@
-const CACHE='matchmind-pwa-v161-nba-builder';
+const CACHE='matchmind-pwa-v162-nba-builder-fix';
 const APP_SHELL=[
  './','./index.html','./matches.html','./bets.html',
  './site.css','./mobile-readable.css','./matches-redesign.css',
  './site-core.js?v=20261118-prediction-only-1','./site-pages.js','./elo.js',
  './ai-engine.js','./bets-engine.js?v=20261118-prediction-only-1',
- './sisal-bridge.js','./bets.js?v=20261222-nba-builder-1','./nba-builder.js?v=20261222-nba-builder-1','./nba-builder-ui.js?v=20261222-nba-builder-1',
+ './sisal-bridge.js','./bets.js?v=20261222-nba-builder-2','./nba-builder.js?v=20261222-nba-builder-2','./nba-builder-ui.js?v=20261222-nba-builder-2',
  './manifest.webmanifest','./icon.svg','./brand-full.svg'
 ];
 const CORE_SHELL=[
@@ -12,7 +12,7 @@ const CORE_SHELL=[
  './site.css','./mobile-readable.css','./matches-redesign.css',
  './site-core.js?v=20261118-prediction-only-1','./site-pages.js',
  './bets-engine.js?v=20261118-prediction-only-1','./ai-engine.js','./elo.js',
- './sisal-bridge.js','./bets.js?v=20261222-nba-builder-1','./nba-builder.js?v=20261222-nba-builder-1','./nba-builder-ui.js?v=20261222-nba-builder-1',
+ './sisal-bridge.js','./bets.js?v=20261222-nba-builder-2','./nba-builder.js?v=20261222-nba-builder-2','./nba-builder-ui.js?v=20261222-nba-builder-2',
  './manifest.webmanifest','./icon.svg'
 ];
 self.addEventListener('install',event=>{
