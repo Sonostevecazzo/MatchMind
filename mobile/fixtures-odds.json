@@ -1,10 +1,381 @@
 {
-  "updatedAt": "2026-12-22T20:14:41.399665+00:00",
+  "updatedAt": "2026-12-25T22:05:44.604724+00:00",
   "source": "football-data.co.uk",
   "leagues": [
     "Serie A (I1)",
     "Serie B (I2)"
   ],
-  "count": 0,
-  "matches": []
+  "count": 10,
+  "matches": [
+    {
+      "division": "I2",
+      "competition": "serie-b",
+      "date": "2026-12-26",
+      "time": "16:15",
+      "home": "Avellino",
+      "away": "Juve Stabia",
+      "odds": {
+        "bookmaker": "Bet365 / Media",
+        "home": 1.81,
+        "draw": 3.5,
+        "away": 4.1,
+        "over25": 1.8,
+        "under25": 2.0,
+        "details": {
+          "b365": {
+            "home": 1.81,
+            "draw": 3.5,
+            "away": 4.1,
+            "over25": 1.8,
+            "under25": 2.0
+          },
+          "avg": {
+            "home": 1.84,
+            "draw": 3.48,
+            "away": 3.83,
+            "over25": 1.74,
+            "under25": 1.98
+          },
+          "max": {
+            "home": 1.9,
+            "draw": 3.6,
+            "away": 4.1
+          }
+        }
+      }
+    },
+    {
+      "division": "I2",
+      "competition": "serie-b",
+      "date": "2026-12-27",
+      "time": "11:30",
+      "home": "Modena",
+      "away": "Palermo",
+      "odds": {
+        "bookmaker": "Bet365 / Media",
+        "home": 2.15,
+        "draw": 3.3,
+        "away": 3.25,
+        "over25": 1.85,
+        "under25": 1.95,
+        "details": {
+          "b365": {
+            "home": 2.15,
+            "draw": 3.3,
+            "away": 3.25,
+            "over25": 1.85,
+            "under25": 1.95
+          },
+          "avg": {
+            "home": 2.17,
+            "draw": 3.17,
+            "away": 3.19,
+            "over25": 1.79,
+            "under25": 1.93
+          },
+          "max": {
+            "home": 2.25,
+            "draw": 3.4,
+            "away": 3.4
+          }
+        }
+      }
+    },
+    {
+      "division": "I2",
+      "competition": "serie-b",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "home": "Arezzo",
+      "away": "Vicenza",
+      "odds": {
+        "bookmaker": "Bet365 / Media",
+        "home": 2.2,
+        "draw": 3.1,
+        "away": 3.4,
+        "over25": 2.15,
+        "under25": 1.67,
+        "details": {
+          "b365": {
+            "home": 2.2,
+            "draw": 3.1,
+            "away": 3.4,
+            "over25": 2.15,
+            "under25": 1.67
+          },
+          "avg": {
+            "home": 2.16,
+            "draw": 3.1,
+            "away": 3.26,
+            "over25": 2.12,
+            "under25": 1.64
+          },
+          "max": {
+            "home": 2.25,
+            "draw": 3.25,
+            "away": 3.4
+          }
+        }
+      }
+    },
+    {
+      "division": "I2",
+      "competition": "serie-b",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "home": "Catanzaro",
+      "away": "Empoli",
+      "odds": {
+        "bookmaker": "Bet365 / Media",
+        "home": 1.76,
+        "draw": 3.6,
+        "away": 4.5,
+        "over25": 1.7,
+        "under25": 2.1,
+        "details": {
+          "b365": {
+            "home": 1.76,
+            "draw": 3.6,
+            "away": 4.5,
+            "over25": 1.7,
+            "under25": 2.1
+          },
+          "avg": {
+            "home": 1.77,
+            "draw": 3.62,
+            "away": 4.02,
+            "over25": 1.68,
+            "under25": 2.07
+          },
+          "max": {
+            "home": 1.84,
+            "draw": 3.8,
+            "away": 4.5
+          }
+        }
+      }
+    },
+    {
+      "division": "I2",
+      "competition": "serie-b",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "home": "Cremonese",
+      "away": "Ascoli",
+      "odds": {
+        "bookmaker": "Bet365 / Media",
+        "home": 2.05,
+        "draw": 3.4,
+        "away": 3.4,
+        "over25": 1.7,
+        "under25": 2.1,
+        "details": {
+          "b365": {
+            "home": 2.05,
+            "draw": 3.4,
+            "away": 3.4,
+            "over25": 1.7,
+            "under25": 2.1
+          },
+          "avg": {
+            "home": 2.01,
+            "draw": 3.48,
+            "away": 3.28,
+            "over25": 1.67,
+            "under25": 2.08
+          },
+          "max": {
+            "home": 2.06,
+            "draw": 3.6,
+            "away": 3.4
+          }
+        }
+      }
+    },
+    {
+      "division": "I2",
+      "competition": "serie-b",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "home": "Mantova",
+      "away": "Padova",
+      "odds": {
+        "bookmaker": "Bet365 / Media",
+        "home": 1.46,
+        "draw": 4.1,
+        "away": 6.5,
+        "over25": 1.65,
+        "under25": 2.2,
+        "details": {
+          "b365": {
+            "home": 1.46,
+            "draw": 4.1,
+            "away": 6.5,
+            "over25": 1.65,
+            "under25": 2.2
+          },
+          "avg": {
+            "home": 1.47,
+            "draw": 4.25,
+            "away": 5.67,
+            "over25": 1.61,
+            "under25": 2.19
+          },
+          "max": {
+            "home": 1.5,
+            "draw": 4.4,
+            "away": 6.5
+          }
+        }
+      }
+    },
+    {
+      "division": "I2",
+      "competition": "serie-b",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "home": "Sudtirol",
+      "away": "Carrarese",
+      "odds": {
+        "bookmaker": "Bet365 / Media",
+        "home": 2.7,
+        "draw": 3.1,
+        "away": 2.6,
+        "over25": 2.2,
+        "under25": 1.65,
+        "details": {
+          "b365": {
+            "home": 2.7,
+            "draw": 3.1,
+            "away": 2.6,
+            "over25": 2.2,
+            "under25": 1.65
+          },
+          "avg": {
+            "home": 2.73,
+            "draw": 2.87,
+            "away": 2.65,
+            "over25": 2.16,
+            "under25": 1.62
+          },
+          "max": {
+            "home": 2.9,
+            "draw": 3.1,
+            "away": 2.75
+          }
+        }
+      }
+    },
+    {
+      "division": "I2",
+      "competition": "serie-b",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "home": "Virtus Entella",
+      "away": "Benevento",
+      "odds": {
+        "bookmaker": "Bet365 / Media",
+        "home": 3.6,
+        "draw": 3.1,
+        "away": 2.1,
+        "over25": 2.1,
+        "under25": 1.7,
+        "details": {
+          "b365": {
+            "home": 3.6,
+            "draw": 3.1,
+            "away": 2.1,
+            "over25": 2.1,
+            "under25": 1.7
+          },
+          "avg": {
+            "home": 3.36,
+            "draw": 3.16,
+            "away": 2.1,
+            "over25": 2.07,
+            "under25": 1.68
+          },
+          "max": {
+            "home": 3.6,
+            "draw": 3.25,
+            "away": 2.15
+          }
+        }
+      }
+    },
+    {
+      "division": "I2",
+      "competition": "serie-b",
+      "date": "2026-12-27",
+      "time": "16:15",
+      "home": "Cesena",
+      "away": "Pisa",
+      "odds": {
+        "bookmaker": "Bet365 / Media",
+        "home": 3.4,
+        "draw": 3.3,
+        "away": 2.1,
+        "over25": 1.8,
+        "under25": 2.0,
+        "details": {
+          "b365": {
+            "home": 3.4,
+            "draw": 3.3,
+            "away": 2.1,
+            "over25": 1.8,
+            "under25": 2.0
+          },
+          "avg": {
+            "home": 3.14,
+            "draw": 3.35,
+            "away": 2.1,
+            "over25": 1.74,
+            "under25": 1.99
+          },
+          "max": {
+            "home": 3.4,
+            "draw": 3.45,
+            "away": 2.15
+          }
+        }
+      }
+    },
+    {
+      "division": "I2",
+      "competition": "serie-b",
+      "date": "2026-12-27",
+      "time": "18:30",
+      "home": "Sampdoria",
+      "away": "Verona",
+      "odds": {
+        "bookmaker": "Bet365 / Media",
+        "home": 2.8,
+        "draw": 3.1,
+        "away": 2.45,
+        "over25": 2.1,
+        "under25": 1.7,
+        "details": {
+          "b365": {
+            "home": 2.8,
+            "draw": 3.1,
+            "away": 2.45,
+            "over25": 2.1,
+            "under25": 1.7
+          },
+          "avg": {
+            "home": 2.78,
+            "draw": 3.06,
+            "away": 2.46,
+            "over25": 2.02,
+            "under25": 1.71
+          },
+          "max": {
+            "home": 2.9,
+            "draw": 3.2,
+            "away": 2.55
+          }
+        }
+      }
+    }
+  ]
 }
