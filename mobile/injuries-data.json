@@ -1,6 +1,6 @@
 {
   "source": "Fantacalcio.it (bollettino medico ufficiale Serie A)",
-  "last_updated": "2026-12-30T21:00:14Z",
+  "last_updated": "2026-12-31T15:01:13Z",
   "league": "Serie A",
   "teams": {
     "Atalanta": {
@@ -26,19 +26,14 @@
     },
     "Bologna": {
       "team": "Bologna",
-      "totale_assenze": 4,
-      "assenze_attacco": 2,
+      "totale_assenze": 3,
+      "assenze_attacco": 1,
       "assenze_difesa": 0,
       "infortunati": [
         {
           "player": "Ferguson",
           "detail": "il centrocampista fermo da metà dicembre per una lesione di secondo grado al retto femorale destro, recuperabile dall'inizio di febbraio.",
           "role": "Centrocampo"
-        },
-        {
-          "player": "Dovbyk",
-          "detail": "l'attaccante non al meglio per noie muscolari e non convocato nel turno precedente a Firenze. A rischio la sua convocazione anche nella 17a giornata di campionato contro la Juventus (3 gennaio).",
-          "role": "Attacco"
         },
         {
           "player": "Enem",
@@ -53,7 +48,7 @@
       ],
       "squalificati": [],
       "diffidati": [],
-      "summary": "4 infortunati, 0 squalificati"
+      "summary": "3 infortunati, 0 squalificati"
     },
     "Cagliari": {
       "team": "Cagliari",
@@ -199,10 +194,15 @@
     },
     "Inter": {
       "team": "Inter",
-      "totale_assenze": 2,
+      "totale_assenze": 3,
       "assenze_attacco": 0,
-      "assenze_difesa": 1,
+      "assenze_difesa": 2,
       "infortunati": [
+        {
+          "player": "Carlos Augusto",
+          "detail": "il difensore in ripresa da un lieve risentimento al soleo della gamba destra, recuperabile dall'inizio di gennaio ma difficile averlo già a disposizione contro il Sassuolo; più probabile dalla 18a giornata (6 gennaio contro la Lazio).",
+          "role": "Difesa"
+        },
         {
           "player": "Dimarco",
           "detail": "Il cursore di fascia dei nerazzurri frenato il 22 dicembre in Supercoppa Italiana da un risentimento muscolare all'adduttore destro, tentativo di rientro in campionato dalla prima metà di gennaio.",
@@ -217,7 +217,7 @@
         }
       ],
       "diffidati": [],
-      "summary": "1 infortunati, 1 squalificati"
+      "summary": "2 infortunati, 1 squalificati"
     },
     "Juventus": {
       "team": "Juventus",
@@ -347,7 +347,7 @@
         },
         {
           "player": "Rabiot",
-          "detail": "il francese frenato da una lesione del muscolo bicipite femorale della coscia sinistra. Ritorno in campo dalla prima metà di gennaio, ma ci proverà a essere tra i convocati già sabato contro il Monza. Da valutare quotidianamente.",
+          "detail": "il francese frenato da una lesione del muscolo bicipite femorale della coscia sinistra. Ritorno in campo dalla prima metà di gennaio, proverà a essere tra i convocati già martedì contro la Fiorentina. Da valutare quotidianamente.",
           "role": "Altro"
         },
         {
@@ -478,7 +478,7 @@
       "infortunati": [
         {
           "player": "Mancini",
-          "detail": "nell'allenamento del 9 dicembre il difensore ha rimediato una lesione di secondo grado del complesso capsulo-legamentoso laterale della caviglia. Sta bruciando le tappe svolgendo una terapia conservativa, punta alla convocazione già per il 2 gennaio contro il Frosinone ma da valutare quotidianamente.",
+          "detail": "nell'allenamento del 9 dicembre il difensore ha rimediato una lesione di secondo grado del complesso capsulo-legamentoso laterale della caviglia. Sta bruciando le tappe svolgendo una terapia conservativa, punta alla convocazione già per il 5 gennaio a Venezia. Da valutare quotidianamente.",
           "role": "Difesa"
         },
         {
